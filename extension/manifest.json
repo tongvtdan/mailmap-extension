@@ -1,0 +1,100 @@
+{
+  "manifest_version": 3,
+  "name": "MailMap",
+  "short_name": "MailMap",
+  "version": "0.27.0",
+  "description": "Map Gmail threads into projects: timeline, mind map, decisions and tasks with evidence. Local first; optional Claude or Gemini AI.",
+  "permissions": [
+    "alarms",
+    "scripting",
+    "sidePanel",
+    "storage",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "https://mail.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "MailMap",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*"
+      ],
+      "js": [
+        "i18n.js",
+        "i18n-vi.js",
+        "dates.js",
+        "scan.js",
+        "extract.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "add-to-last-map": {
+      "suggested_key": {
+        "default": "Alt+Shift+M",
+        "mac": "Alt+Shift+M"
+      },
+      "description": "Add the open Gmail thread to your last-used map"
+    }
+  },
+  "optional_host_permissions": [
+    "https://api.anthropic.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://aiplatform.googleapis.com/*",
+    "https://us-central1-aiplatform.googleapis.com/*",
+    "https://us-east1-aiplatform.googleapis.com/*",
+    "https://us-east4-aiplatform.googleapis.com/*",
+    "https://us-east5-aiplatform.googleapis.com/*",
+    "https://us-south1-aiplatform.googleapis.com/*",
+    "https://us-west1-aiplatform.googleapis.com/*",
+    "https://us-west4-aiplatform.googleapis.com/*",
+    "https://northamerica-northeast1-aiplatform.googleapis.com/*",
+    "https://southamerica-east1-aiplatform.googleapis.com/*",
+    "https://europe-central2-aiplatform.googleapis.com/*",
+    "https://europe-north1-aiplatform.googleapis.com/*",
+    "https://europe-southwest1-aiplatform.googleapis.com/*",
+    "https://europe-west1-aiplatform.googleapis.com/*",
+    "https://europe-west2-aiplatform.googleapis.com/*",
+    "https://europe-west3-aiplatform.googleapis.com/*",
+    "https://europe-west4-aiplatform.googleapis.com/*",
+    "https://europe-west6-aiplatform.googleapis.com/*",
+    "https://europe-west8-aiplatform.googleapis.com/*",
+    "https://europe-west9-aiplatform.googleapis.com/*",
+    "https://europe-west12-aiplatform.googleapis.com/*",
+    "https://me-central1-aiplatform.googleapis.com/*",
+    "https://me-central2-aiplatform.googleapis.com/*",
+    "https://me-west1-aiplatform.googleapis.com/*",
+    "https://asia-east1-aiplatform.googleapis.com/*",
+    "https://asia-east2-aiplatform.googleapis.com/*",
+    "https://asia-northeast1-aiplatform.googleapis.com/*",
+    "https://asia-northeast3-aiplatform.googleapis.com/*",
+    "https://asia-south1-aiplatform.googleapis.com/*",
+    "https://asia-southeast1-aiplatform.googleapis.com/*",
+    "https://australia-southeast1-aiplatform.googleapis.com/*"
+  ],
+  "optional_permissions": [
+    "notifications"
+  ]
+}

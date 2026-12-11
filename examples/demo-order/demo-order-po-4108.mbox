@@ -1,0 +1,198 @@
+From 1791000000000000101@xxx Tue Nov 24 09:15:00 +0000 2026
+X-GM-THRID: 1791000000000000101
+X-Gmail-Labels: Inbox,Projects
+Message-ID: <rfq1@harbor-robotics.example>
+From: David Park <david.park@harbor-robotics.example>
+To: Maya Lin <maya.lin@kestrel-mfg.example>
+Subject: RFQ-882: 120 pcs SUS304 mounting brackets
+Date: Tue, 24 Nov 2026 09:15:00 +0000
+Content-Type: text/plain; charset=utf-8
+
+Hi Maya,
+
+Please quote 120 pcs of our 3mm SUS304 mounting bracket (drawing REV-C) under RFQ-882.
+Should we specify bead-blast or passivated finish for outdoor enclosures?
+
+Thanks,
+David Park
+Harbor Robotics
+
+From 1791000000000000101@xxx Wed Nov 25 14:20:00 +0000 2026
+X-GM-THRID: 1791000000000000101
+X-Gmail-Labels: Sent,Projects
+Message-ID: <rfq2@kestrel-mfg.example>
+In-Reply-To: <rfq1@harbor-robotics.example>
+References: <rfq1@harbor-robotics.example>
+From: Maya Lin <maya.lin@kestrel-mfg.example>
+To: David Park <david.park@harbor-robotics.example>
+Subject: Re: RFQ-882: 120 pcs SUS304 mounting brackets
+Date: Wed, 25 Nov 2026 14:20:00 +0000
+Content-Type: text/plain; charset=utf-8
+
+Hi David,
+
+Quote for 120 pcs SUS304 mounting brackets (RFQ-882) is $4,860 ($40.50/pc), lead time 3 weeks.
+We recommend nitric passivated finish for outdoor salt-spray durability.
+
+Best,
+Maya Lin
+Kestrel Manufacturing
+
+From 1791000000000000101@xxx Thu Nov 26 10:05:00 +0000 2026
+X-GM-THRID: 1791000000000000101
+X-Gmail-Labels: Inbox,Projects
+Message-ID: <rfq3@harbor-robotics.example>
+In-Reply-To: <rfq2@kestrel-mfg.example>
+References: <rfq1@harbor-robotics.example> <rfq2@kestrel-mfg.example>
+From: David Park <david.park@harbor-robotics.example>
+To: Maya Lin <maya.lin@kestrel-mfg.example>
+Subject: Re: RFQ-882: 120 pcs SUS304 mounting brackets
+Date: Thu, 26 Nov 2026 10:05:00 +0000
+Content-Type: text/plain; charset=utf-8
+
+We agreed on the passivated finish and $4,860 quote for 120 pcs SUS304 brackets. Issuing the PO on Monday.
+
+David
+
+From 1791000000000000102@xxx Mon Nov 30 08:45:00 +0000 2026
+X-GM-THRID: 1791000000000000102
+X-Gmail-Labels: Inbox,Orders
+Message-ID: <po1@harbor-robotics.example>
+From: David Park <david.park@harbor-robotics.example>
+To: Maya Lin <maya.lin@kestrel-mfg.example>
+Subject: PO-2026-4108: 120 pcs SUS304 mounting brackets (RFQ-882)
+Date: Mon, 30 Nov 2026 08:45:00 +0000
+Content-Type: text/plain; charset=utf-8
+
+Hi Maya,
+
+PO released: PO-2026-4108 for 120 pcs SUS304 mounting brackets at $4,860 (ref RFQ-882), passivated finish.
+Please deliver to our Seattle dock by Dec 18, 2026.
+
+Regards,
+David Park
+
+From 1791000000000000102@xxx Mon Nov 30 11:30:00 +0000 2026
+X-GM-THRID: 1791000000000000102
+X-Gmail-Labels: Sent,Orders
+Message-ID: <po2@kestrel-mfg.example>
+In-Reply-To: <po1@harbor-robotics.example>
+References: <po1@harbor-robotics.example>
+From: Maya Lin <maya.lin@kestrel-mfg.example>
+To: David Park <david.park@harbor-robotics.example>
+Subject: Re: PO-2026-4108: 120 pcs SUS304 mounting brackets (RFQ-882)
+Date: Mon, 30 Nov 2026 11:30:00 +0000
+Content-Type: text/plain; charset=utf-8
+
+Confirmed receipt of PO-2026-4108. I will send a production and finishing update once the SUS304 material certificate is in.
+
+Best,
+Maya
+
+From 1791000000000000103@xxx Tue Dec 01 09:00:00 +0000 2026
+X-GM-THRID: 1791000000000000103
+X-Gmail-Labels: Sent,Purchasing
+Message-ID: <mat1@kestrel-mfg.example>
+From: Maya Lin <maya.lin@kestrel-mfg.example>
+To: Hana Sato <hana.sato@pacific-alloys.example>
+Subject: Material order SUS304 3mm sheet for PO-2026-4108 (120 pcs)
+Date: Tue, 01 Dec 2026 09:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+
+Hi Hana,
+
+Please process our material order for 3mm SUS304 cold-rolled sheet (for PO-2026-4108, 120 pcs brackets).
+Can you confirm stock and delivery date, plus the mill test certificate?
+
+Thanks,
+Maya
+
+From 1791000000000000103@xxx Wed Dec 02 13:10:00 +0000 2026
+X-GM-THRID: 1791000000000000103
+X-Gmail-Labels: Inbox,Purchasing
+Message-ID: <mat2@pacific-alloys.example>
+In-Reply-To: <mat1@kestrel-mfg.example>
+References: <mat1@kestrel-mfg.example>
+From: Hana Sato <hana.sato@pacific-alloys.example>
+To: Maya Lin <maya.lin@kestrel-mfg.example>
+Subject: Re: Material order SUS304 3mm sheet for PO-2026-4108 (120 pcs)
+Date: Wed, 02 Dec 2026 13:10:00 +0000
+Content-Type: text/plain; charset=utf-8
+
+Hi Maya,
+
+Stock confirmed for 3mm SUS304 sheet (4-day lead time). Sheet delivery is booked for Dec 7.
+
+Hana Sato
+Pacific Alloys
+
+From 1791000000000000103@xxx Fri Dec 04 15:40:00 +0000 2026
+X-GM-THRID: 1791000000000000103
+X-Gmail-Labels: Sent,Purchasing
+Message-ID: <mat3@kestrel-mfg.example>
+In-Reply-To: <mat2@pacific-alloys.example>
+References: <mat1@kestrel-mfg.example> <mat2@pacific-alloys.example>
+From: Maya Lin <maya.lin@kestrel-mfg.example>
+To: Hana Sato <hana.sato@pacific-alloys.example>
+Subject: Re: Material order SUS304 3mm sheet for PO-2026-4108 (120 pcs)
+Date: Fri, 04 Dec 2026 15:40:00 +0000
+Content-Type: text/plain; charset=utf-8
+
+Thanks Hana. Please send the SUS304 mill test certificate (MTC) by Dec 10, 2026 so our finishing sub-vendor can lock the passivation tank slot.
+
+Maya
+
+From 1791000000000000104@xxx Thu Dec 03 10:15:00 +0000 2026
+X-GM-THRID: 1791000000000000104
+X-Gmail-Labels: Sent,Subvendors
+Message-ID: <sub1@kestrel-mfg.example>
+From: Maya Lin <maya.lin@kestrel-mfg.example>
+To: Tomasz Kowalski <tomasz@brightcoat-finish.example>
+Subject: Passivation booking for PO-2026-4108 (120 pcs SUS304)
+Date: Thu, 03 Dec 2026 10:15:00 +0000
+Content-Type: text/plain; charset=utf-8
+
+Hi Tomasz,
+
+We need nitric passivation for 120 pcs SUS304 mounting brackets under PO-2026-4108, targeting completion by Dec 14, 2026.
+
+Best,
+Maya
+
+From 1791000000000000104@xxx Fri Dec 04 16:05:00 +0000 2026
+X-GM-THRID: 1791000000000000104
+X-Gmail-Labels: Inbox,Subvendors
+Message-ID: <sub2@brightcoat-finish.example>
+In-Reply-To: <sub1@kestrel-mfg.example>
+References: <sub1@kestrel-mfg.example>
+From: Tomasz Kowalski <tomasz@brightcoat-finish.example>
+To: Maya Lin <maya.lin@kestrel-mfg.example>
+Subject: Re: Passivation booking for PO-2026-4108 (120 pcs SUS304)
+Date: Fri, 04 Dec 2026 16:05:00 +0000
+Content-Type: text/plain; charset=utf-8
+
+Hi Maya,
+
+Quoted $420 for 120 pcs nitric passivation. We cannot schedule the tank slot until the SUS304 mill test certificate is received.
+
+Tomasz Kowalski
+BrightCoat Finishing
+
+From 1791000000000000105@xxx Mon Dec 07 11:20:00 +0000 2026
+X-GM-THRID: 1791000000000000105
+X-Gmail-Labels: Inbox,Logistics
+Message-ID: <ship1@meridian-freight.example>
+From: Nadia Mensah <nadia@meridian-freight.example>
+To: Maya Lin <maya.lin@kestrel-mfg.example>
+Subject: Shipping pickup window for PO-2026-4108 (120 pcs)
+Date: Mon, 07 Dec 2026 11:20:00 +0000
+Content-Type: text/plain; charset=utf-8
+
+Hi Maya,
+
+Air-freight pickup window is reserved for Dec 16, 2026 for PO-2026-4108 (120 pcs).
+Please send the commercial invoice and packing list by Dec 15, 2026.
+Should we insure the shipment for $4,860 or full replacement value?
+
+Nadia Mensah
+Meridian Freight

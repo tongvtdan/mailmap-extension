@@ -1,0 +1,26 @@
+<!doctype html><html><head><title>Inbox - dan@test.com - Gmail</title><style>body{font:14px Arial;margin:0;padding:20px}</style></head>
+<body><div role="main" id="main"></div>
+<script>
+const LIST = [
+ ['18d7a1b2c3d4e5f6','(REVISED) MKR PO MKR261118001 / PINV & SOC 2026709999','Lena Ong','lena@buyer.example','Wed, Nov 25, 2026, 12:16 PM','Attached signed and stamped PO',11],
+ ['18d7a1b2c3d40aaa','RFQ MKR261118001 - fabricate 50 pcs bracket','Hoa','hoa@maker.example','Mon, Nov 10, 2026, 9:00 AM','Please quote 50 pcs per drawing',4],
+ ['18d7a1b2c3d40bbb','Material for MKR261118001 - SS304 round bar','Tom','th@metals.example','Thu, Nov 13, 2026, 3:00 PM','Quote for OD40mm bar',6],
+ ['18d7a1b2c3d40ccc','Plating quote MKR261118001 zinc nickel','Minh','sales@plating.example','Mon, Nov 17, 2026, 10:00 AM','Zinc nickel plating 50 pcs',3],
+];
+function render(){
+  const m = document.getElementById('main'); const h = location.hash;
+  if (h.startsWith('#search')) {
+    document.title = 'Search results - dan@test.com - Gmail';
+    m.innerHTML = '<table>' + LIST.map(r => `<tr class="zA"><td><span email="${r[3]}" name="${r[2]}">${r[2]}</span></td><td><span class="bx0">${r[6]}</span></td><td><div class="y6"><span class="bog"><span data-thread-id="#thread-f:${BigInt('0x'+r[0])}" data-legacy-thread-id="${r[0]}">${r[1]}</span></span></div><span class="y2"> - ${r[5]}</span></td><td class="xW"><span title="${r[4]}">Nov</span></td></tr>`).join('') + '</table>';
+  } else if (h.split('/').length > 1) {
+    document.title = 'MKR PO - dan@test.com - Gmail';
+    m.innerHTML = `<h2 class="hP" data-thread-perm-id="thread-f:${BigInt('0x18d7a1b2c3d4e5f6')}">(REVISED) MKR PO MKR261118001 / PINV &amp; SOC 2026709999</h2><div role="list">
+      <div role="listitem"><div class="kv"><span class="zF" email="lena@buyer.example" name="Lena Ong">Lena Ong</span> <span class="g3" title="Mon, Nov 23, 2026, 8:31 AM">Nov 23</span> <span class="y2">Hi Dan, Thank you for your email. We have already cut 110pcs</span></div></div>
+      <div role="listitem"><div class="kv"><span class="zF" email="dan@test.com" name="Dan Test">Dan Test</span> <span class="g3" title="Mon, Nov 23, 2026, 8:34 AM">Nov 23</span> <span class="y2">Thanks Lena for the update.</span></div></div>
+      <div role="listitem"><div class="adn ads" data-message-id="#msg-f:3" data-legacy-message-id="18d7a1b2c3d40003"><span class="gD" email="lena@buyer.example" name="Lena Ong">Lena Ong</span> to <span class="g2" email="admin@maker.example" name="Hoa">Hoa</span>
+        <span class="g3" title="Wed, Nov 25, 2026, 12:16 PM">Nov 25</span><div class="a3s">Attached signed and stamped PO. Delivery Dec 12.</div>
+        <div role="listitem" class="attach">PO.pdf</div></div></div></div>`;
+  } else { document.title = 'Inbox - dan@test.com - Gmail'; m.innerHTML = '<table></table>'; }
+}
+addEventListener('hashchange', render); render();
+</script></body></html>

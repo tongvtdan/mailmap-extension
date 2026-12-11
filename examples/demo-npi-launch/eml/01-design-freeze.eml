@@ -1,0 +1,12 @@
+Message-ID: <npi3@kestrel-mfg.example>
+In-Reply-To: <npi2@kestrel-mfg.example>
+References: <npi1@kestrel-mfg.example> <npi2@kestrel-mfg.example>
+From: Kenji Watanabe <kenji@kestrel-mfg.example>
+To: Maya Lin <maya.lin@kestrel-mfg.example>
+Subject: Re: NPI-2027-V2: Gen-2 Servo Actuator REV-B drawing freeze
+Date: Sat, 28 Nov 2026 10:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+
+Agreed: REV-B housing tolerances and 2.0mm thermal pad are locked for NPI-2027-V2.
+
+Kenji

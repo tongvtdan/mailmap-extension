@@ -1,0 +1,13 @@
+Message-ID: <qa2@kestrel-mfg.example>
+In-Reply-To: <qa1@kestrel-mfg.example>
+References: <qa1@kestrel-mfg.example>
+From: Priya Nair <priya@kestrel-mfg.example>
+To: Maya Lin <maya.lin@kestrel-mfg.example>, Kenji Watanabe <kenji@kestrel-mfg.example>
+Subject: Re: Pilot QA thermal & endurance test plan (NPI-2027-V2)
+Date: Mon, 07 Dec 2026 15:20:00 +0000
+Content-Type: text/plain; charset=utf-8
+
+Test bench is wired and ready. Note: QA endurance testing is blocked until the 10 prototype CNC housings arrive from Apex CNC. Target sign-off Dec 19, 2026.
+
+Priya Nair
+Quality Engineering

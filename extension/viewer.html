@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>MailMap</title><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="viewer.css"></head>
+<body>
+<div class="app-shell" id="appShell">
+  <aside class="sidebar" id="mapSidebar" data-i18n-aria="Maps" aria-label="Maps">
+    <div class="sidebar-scroller" id="sidebarScroller">
+      <div class="sidebar-sheet" id="sidebarSheet">
+        <div class="sidebar-head">
+          <div class="brand">
+            <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="5" fill="var(--accent)"/><path d="M4 11h14" stroke="var(--accent-ink)" stroke-width="1.6"/><circle cx="6.5" cy="11" r="2" fill="var(--accent-ink)"/><circle cx="12" cy="6.5" r="1.7" fill="var(--accent-ink)"/><circle cx="15.5" cy="15.5" r="1.7" fill="var(--accent-ink)"/><path d="M12 8.2V11M15.5 13.8V11" stroke="var(--accent-ink)" stroke-width="1.3"/></svg>
+            <div class="brand-txt">
+              <h1>MailMap</h1>
+              <div class="small muted" id="modeLine">Your maps</div>
+            </div>
+          </div>
+          <button type="button" class="icon-btn" id="sidebarCloseBtn" data-act="toggleSidebar" data-i18n-title="Collapse maps sidebar" data-i18n-aria="Collapse maps sidebar" title="Collapse maps sidebar" aria-label="Collapse maps sidebar">◧</button>
+        </div>
+
+        <div class="sidebar-sec-head">
+          <h3 data-i18n="Maps">Maps</h3>
+          <span class="small faint num" id="mapCount"></span>
+        </div>
+
+        <div class="sidebar-search" id="mapSearchWrap" hidden>
+          <input type="search" id="mapSearch" data-i18n-placeholder="Filter maps…" data-i18n-aria="Filter maps" placeholder="Filter maps…" aria-label="Filter maps">
+        </div>
+
+        <nav class="map-list" id="mapList" data-i18n-aria="Project maps" aria-label="Project maps"></nav>
+
+        <div class="sidebar-foot">
+          <button type="button" id="newMapBtn" class="new-map-btn" data-i18n="+ New map">+ New map</button>
+          <div id="newMapRow" class="sidebar-new-form" hidden>
+            <input id="newMapName" data-i18n-placeholder="Map name, e.g. Falcon launch" data-i18n-aria="New map name" placeholder="Map name, e.g. Falcon launch" aria-label="New map name">
+            <input id="newMapDomains" data-i18n-placeholder="Auto-add domains (optional): acme.com" data-i18n-aria="Auto-add domains" placeholder="Auto-add domains (optional): acme.com" aria-label="Auto-add domains">
+            <div class="row">
+              <button type="button" class="primary small grow" id="newMapSave" data-i18n="Create">Create</button>
+              <button type="button" class="small" id="newMapCancel" data-i18n="Cancel">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="workspace" id="workspace">
+    <header class="bar">
+      <div class="bar-left">
+        <button type="button" class="small sidebar-open-btn" id="sidebarOpenBtn" data-act="toggleSidebar" aria-controls="mapSidebar" aria-expanded="true" data-i18n-title="Show maps sidebar" title="Show maps sidebar">
+          <span aria-hidden="true">☰</span><span class="sidebar-open-label" data-i18n="Maps">Maps</span>
+        </button>
+        <div class="active-map" id="activeMapHead"></div>
+      </div>
+      <div class="row tools">
+        <span class="lang-sw" role="group" data-i18n-aria="Language" aria-label="Language"><button type="button" id="vLangEn" aria-pressed="true" lang="en">En</button><button type="button" id="vLangVi" aria-pressed="false" lang="vi">Vi</button></span>
+        <button type="button" class="primary small" id="quickLogBtn" data-act="openQuickLog" data-i18n="+ Quick log" data-i18n-title="Quick log a decision, commitment, question, or note (L)" title="Quick log a decision, commitment, question, or note (L)" hidden>+ Quick log</button>
+        <label class="row small" id="watchMapLabel" hidden><input id="watchMap" type="checkbox"> <span data-i18n="Watch this map">Watch this map</span></label>
+        <select id="hubAccountSelect" class="small hub-acct-select" data-i18n-aria="Filter mailbox account" aria-label="Filter mailbox account" hidden></select>
+        <button type="button" id="hubSyncBtn" class="small sync-pill" data-act="openSyncHub" data-i18n-title="Live mailbox sync status" title="Live mailbox sync status">Sync: Offline</button>
+        <div class="backfill-group" role="group" data-i18n-aria="Backfill and demo import" aria-label="Backfill and demo import">
+          <span class="small faint backfill-label" data-i18n="Backfill / Demo">Backfill / Demo</span>
+          <button id="orderBtn" class="small" data-i18n="Import order emails" data-i18n-title="Backfill or demo order review from .eml or .mbox files" title="Backfill or demo order review from .eml or .mbox files">Import order emails</button>
+          <button id="mboxBtn" class="small" data-i18n="Import mbox" data-i18n-title="Import a .mbox file, such as a Google Takeout Gmail export" title="Import a .mbox file, such as a Google Takeout Gmail export">Import mbox</button>
+          <button id="jsonBtn" class="small" data-i18n="Import JSON" data-i18n-title="Import a MailMap export from the extension" title="Import a MailMap export from the extension">Import JSON</button>
+        </div>
+        <button id="exportBtn" data-i18n="Export">Export</button>
+        <button class="icon-btn" id="settingsBtn" data-i18n-title="Appearance & project settings" data-i18n-aria="Settings" title="Appearance &amp; project settings" aria-label="Settings">⚙</button>
+        <input type="file" id="mboxFile" accept=".mbox,application/mbox,text/plain" hidden>
+        <input type="file" id="jsonFile" accept=".json,application/json" hidden>
+      </div>
+    </header>
+
+    <div id="banner" class="banner" hidden></div>
+
+    <section class="summary" id="summary"></section>
+
+    <div class="layout" id="layoutRoot">
+      <section class="canvas-wrap">
+        <div class="canvas-head">
+          <div class="seg" id="viewSeg" role="group" data-i18n-aria="View" aria-label="View"></div>
+          <div class="toolbar" id="toolbar" hidden></div>
+          <div class="row" style="gap:8px">
+            <div class="legend small muted" id="legend">
+              <span><i class="lg g-decision">◆</i><span data-i18n="Decision">Decision</span></span>
+              <span><i class="lg g-commitment">●</i><span data-i18n="Commitment">Commitment</span></span>
+              <span><i class="lg g-question">?</i><span data-i18n="Question">Question</span></span>
+              <span><i class="lg-line"></i><span data-i18n="Linked">Linked</span></span>
+              <span><i class="lg-line lg-sugg"></i><span data-i18n="Suggested">Suggested</span></span>
+            </div>
+            <button class="small" id="railToggleBtn" data-act="toggleRail" aria-pressed="true" data-i18n-title="Toggle inspector rail" title="Toggle inspector rail">Hide inspector</button>
+          </div>
+        </div>
+        <div class="canvas" id="canvas"></div>
+      </section>
+      <aside class="rail" id="rail"></aside>
+    </div>
+  </div>
+</div>
+
+<dialog class="mm-dialog" id="orderDialog" aria-labelledby="orderTitle">
+  <form id="orderForm">
+    <div class="dlg-head"><h2 id="orderTitle" data-i18n="Import order emails">Import order emails</h2><button type="button" id="orderClose" data-i18n-aria="Close" aria-label="Close">✕</button></div>
+    <div class="dlg-body">
+      <label><span data-i18n="Mailbox these files came from">Mailbox these files came from</span> <input id="orderAccount" type="email" required></label>
+      <label><span data-i18n="Order correspondence">Order correspondence</span> <input id="orderFiles" type="file" multiple accept=".eml,.mbox" required></label>
+      <p class="small muted" data-i18n="Choose files exported from one mailbox, up to 64 MB total. MailMap groups related threads on this device.">Choose files exported from one mailbox, up to 64 MB total. MailMap groups related threads on this device.</p>
+      <div id="orderGroups"></div>
+      <p id="orderStatus" role="status"></p>
+      <button id="orderSubmit" class="primary">Preview orders</button>
+    </div>
+  </form>
+</dialog>
+<dialog class="mm-dialog" id="mboxModal" closedby="any" aria-labelledby="mboxTitle">
+  <div class="dlg-head">
+    <h2 id="mboxTitle" data-i18n="Import from mbox">Import from mbox</h2>
+    <button class="icon-btn" id="mboxClose" data-i18n-aria="Close" aria-label="Close">✕</button>
+  </div>
+  <div class="dlg-body" id="mboxBody"></div>
+</dialog>
+
+<dialog class="mm-dialog" id="viewerSettingsDlg" closedby="any" aria-labelledby="vSettingsTitle">
+  <div class="dlg-head">
+    <h2 id="vSettingsTitle" data-i18n="Settings">Settings</h2>
+    <button class="icon-btn" id="vSettingsClose" data-i18n-aria="Close" aria-label="Close">✕</button>
+  </div>
+  <div class="dlg-body" id="vSettingsBody"></div>
+</dialog>
+
+<dialog class="mm-dialog quick-log-dlg" id="quickLogDlg" closedby="any" aria-labelledby="quickLogTitle">
+  <div class="dlg-head">
+    <h2 id="quickLogTitle" data-i18n="Quick log">Quick log</h2>
+    <button type="button" class="icon-btn" id="quickLogClose" data-i18n-aria="Close" aria-label="Close">✕</button>
+  </div>
+  <div class="dlg-body" id="quickLogBody"></div>
+</dialog>
+
+<dialog class="mm-dialog" id="syncHubDlg" closedby="any" aria-labelledby="syncHubTitle">
+  <div class="dlg-head">
+    <h2 id="syncHubTitle" data-i18n="Live mailbox sync">Live mailbox sync</h2>
+    <button type="button" class="icon-btn" id="syncHubClose" data-i18n-aria="Close" aria-label="Close">✕</button>
+  </div>
+  <div class="dlg-body" id="syncHubBody"></div>
+</dialog>
+
+<dialog class="mm-dialog summary-dlg" id="summaryDlg" closedby="any" aria-labelledby="summaryDlgTitle">
+  <div class="dlg-head">
+    <h2 id="summaryDlgTitle" data-i18n="Map details">Map details</h2>
+    <button type="button" class="icon-btn" id="summaryDlgClose" data-i18n-aria="Close" aria-label="Close">✕</button>
+  </div>
+  <div class="dlg-body" id="summaryDlgBody"></div>
+</dialog>
+
+<dialog class="mm-dialog" id="detachDlg" closedby="any" aria-labelledby="detachDlgTitle">
+  <div class="dlg-head">
+    <h2 id="detachDlgTitle" data-i18n="Detach thread">Detach thread</h2>
+    <button type="button" class="icon-btn" id="detachDlgClose" data-i18n-aria="Close" aria-label="Close">✕</button>
+  </div>
+  <div class="dlg-body" id="detachDlgBody"></div>
+</dialog>
+
+<div id="tip" class="tip" hidden></div>
+<div id="toastRegion" role="region" data-i18n-aria="Notifications" aria-label="Notifications" class="toast-region"></div>
+<p class="sr-only" data-i18n="Screen reader notifications">Screen reader notifications</p>
+<div id="srAnnounce" class="sr-only" aria-live="polite"></div>
+
+<script src="vault.js"></script><script src="core.js"></script><script src="i18n.js"></script><script src="i18n-vi.js"></script><script src="dates.js"></script><script src="scan.js"></script><script src="extract.js"></script><script src="mbox.js"></script><script src="views.js"></script><script src="ai.js"></script><script src="order/ingest.js"></script><script src="order/cluster.js"></script><script src="order/drift.js"></script><script src="order/ai-reader.js"></script><script src="order/drafts.js"></script><script src="order/companion-bridge.js"></script><script src="order/export.js"></script><script src="order/pdf.js"></script><script src="order/ocr.js"></script><script src="order/attachments.js"></script><script src="order/import.js"></script><script src="viewer-sync.js"></script><script src="viewer-audit.js"></script><script src="viewer-rail.js"></script><script src="viewer-nav.js"></script><script src="viewer-canvas.js"></script><script src="viewer-modals.js"></script><script src="viewer.js"></script>
+</body></html>

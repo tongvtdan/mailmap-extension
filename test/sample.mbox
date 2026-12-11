@@ -1,0 +1,44 @@
+From 1790000000000000001@xxx Mon Nov 17 09:02:00 +0000 2026
+X-GM-THRID: 1790000000000000001
+X-Gmail-Labels: Inbox,Falcon
+Message-ID: <a1@printhouse.co>
+From: Lee Chen <lee@printhouse.co>
+To: Ana Ruiz <ana@acme.com>
+Subject: Falcon launch kit quote
+Date: Mon, 17 Nov 2026 09:02:00 +0000
+Content-Type: text/plain; charset=utf-8
+
+Quote for 500 kits is $2,140, delivery 10 business days.
+
+From 1790000000000000001@xxx Wed Nov 19 16:40:00 +0000 2026
+X-GM-THRID: 1790000000000000001
+X-Gmail-Labels: Sent,Falcon
+Message-ID: <a2@acme.com>
+In-Reply-To: <a1@printhouse.co>
+References: <a1@printhouse.co>
+From: =?UTF-8?B?QW5hIFLDuml6?= <ana@acme.com>
+To: lee@printhouse.co
+Subject: Re: Falcon launch kit quote
+Date: Wed, 19 Nov 2026 16:40:00 +0000
+Content-Type: multipart/alternative; boundary="BB"
+
+--BB
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Approved at $2,140. Please ship to the Austin office by Dec 3. Caf=C3=A9 =
+too.
+
+On Mon, Nov 17, 2026 Lee wrote:
+> Quote for 500 kits
+--BB--
+
+From 1790000000000000099@xxx Fri Nov 21 11:00:00 +0000 2026
+X-GM-THRID: 1790000000000000099
+Message-ID: <b1@acme.com>
+From: Raj <raj@acme.com>
+To: ana@acme.com
+Subject: Falcon API spec v2
+Date: Fri, 21 Nov 2026 11:00:00 +0000
+
+Spec v2 attached. Webhooks replace polling.

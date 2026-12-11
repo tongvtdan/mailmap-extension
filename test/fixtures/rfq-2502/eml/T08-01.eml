@@ -1,0 +1,26 @@
+Message-ID: <t08m1@northbend-mfg.example>
+From: Ken Mori <qc@northbend-mfg.example>
+To: Ana Ruiz <ana.ruiz@northbend-mfg.example>
+Subject: QC flatness rework and split shipment RFQ-2502
+Date: Mon, 30 Nov 2026 11:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="----=_mm_T08_1"
+
+------=_mm_T08_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Ana,
+
+Lot inspection for RFQ-2502: 6 of 120 pcs of MM-BRK-2502 failed flatness and need rework. Report attached. Rework would finish by 2026-12-11.
+
+Ken
+------=_mm_T08_1
+Content-Type: text/csv; name="flatness-report-lot-2502.csv"
+Content-Disposition: attachment; filename="flatness-report-lot-2502.csv"
+Content-Transfer-Encoding: base64
+
+cGFydF9udW1iZXIscmV2LHNlcmlhbCxmbGF0bmVzc19tbSxsaW1pdF9tbSxyZXN1bHQKTU0tQlJL
+LTI1MDIsQywwMDEtMTE0LDAuMTgsMC4yNSxQQVNTCk1NLUJSSy0yNTAyLEMsMTE1LTEyMCwwLjQx
+LDAuMjUsRkFJTAo=
+------=_mm_T08_1--

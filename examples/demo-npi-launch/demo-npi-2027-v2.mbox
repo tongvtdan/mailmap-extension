@@ -1,0 +1,157 @@
+From 1792000000000000201@xxx Thu Nov 26 09:30:00 +0000 2026
+X-GM-THRID: 1792000000000000201
+X-Gmail-Labels: Inbox,NPI
+Message-ID: <npi1@kestrel-mfg.example>
+From: Kenji Watanabe <kenji@kestrel-mfg.example>
+To: Maya Lin <maya.lin@kestrel-mfg.example>, Priya Nair <priya@kestrel-mfg.example>
+Subject: NPI-2027-V2: Gen-2 Servo Actuator REV-B drawing freeze
+Date: Thu, 26 Nov 2026 09:30:00 +0000
+Content-Type: text/plain; charset=utf-8
+
+Hi Maya and Priya,
+
+We completed tolerance stack-up on the Gen-2 Servo Actuator (NPI-2027-V2).
+Should we specify 1.5mm or 2.0mm thermal pad thickness for the driver housing?
+
+Thanks,
+Kenji Watanabe
+R&D Engineering
+
+From 1792000000000000201@xxx Fri Nov 27 14:15:00 +0000 2026
+X-GM-THRID: 1792000000000000201
+X-Gmail-Labels: Sent,NPI
+Message-ID: <npi2@kestrel-mfg.example>
+In-Reply-To: <npi1@kestrel-mfg.example>
+References: <npi1@kestrel-mfg.example>
+From: Maya Lin <maya.lin@kestrel-mfg.example>
+To: Kenji Watanabe <kenji@kestrel-mfg.example>, Priya Nair <priya@kestrel-mfg.example>
+Subject: Re: NPI-2027-V2: Gen-2 Servo Actuator REV-B drawing freeze
+Date: Fri, 27 Nov 2026 14:15:00 +0000
+Content-Type: text/plain; charset=utf-8
+
+Kenji, please use the 2.0mm thermal pad for continuous duty margin.
+Let us freeze REV-B drawings today so CNC pilot machining can start.
+
+Maya
+
+From 1792000000000000201@xxx Sat Nov 28 10:00:00 +0000 2026
+X-GM-THRID: 1792000000000000201
+X-Gmail-Labels: Inbox,NPI
+Message-ID: <npi3@kestrel-mfg.example>
+In-Reply-To: <npi2@kestrel-mfg.example>
+References: <npi1@kestrel-mfg.example> <npi2@kestrel-mfg.example>
+From: Kenji Watanabe <kenji@kestrel-mfg.example>
+To: Maya Lin <maya.lin@kestrel-mfg.example>
+Subject: Re: NPI-2027-V2: Gen-2 Servo Actuator REV-B drawing freeze
+Date: Sat, 28 Nov 2026 10:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+
+Agreed: REV-B housing tolerances and 2.0mm thermal pad are locked for NPI-2027-V2.
+
+Kenji
+
+From 1792000000000000202@xxx Mon Nov 30 09:10:00 +0000 2026
+X-GM-THRID: 1792000000000000202
+X-Gmail-Labels: Sent,NPI
+Message-ID: <cnc1@kestrel-mfg.example>
+From: Maya Lin <maya.lin@kestrel-mfg.example>
+To: Elena Novak <elena@apex-cnc.example>
+Subject: Prototype CNC housing machining for NPI-2027-V2 (10 pilot units)
+Date: Mon, 30 Nov 2026 09:10:00 +0000
+Content-Type: text/plain; charset=utf-8
+
+Hi Elena,
+
+Please quote 10 pilot units of our AL6061-T6 servo actuator housing (NPI-2027-V2 REV-B).
+
+Best,
+Maya
+
+From 1792000000000000202@xxx Tue Dec 01 16:40:00 +0000 2026
+X-GM-THRID: 1792000000000000202
+X-Gmail-Labels: Inbox,NPI
+Message-ID: <cnc2@apex-cnc.example>
+In-Reply-To: <cnc1@kestrel-mfg.example>
+References: <cnc1@kestrel-mfg.example>
+From: Elena Novak <elena@apex-cnc.example>
+To: Maya Lin <maya.lin@kestrel-mfg.example>
+Subject: Re: Prototype CNC housing machining for NPI-2027-V2 (10 pilot units)
+Date: Tue, 01 Dec 2026 16:40:00 +0000
+Content-Type: text/plain; charset=utf-8
+
+Hi Maya,
+
+Quoted $3,200 for 10 pilot CNC housings, 7 business days lead time.
+Please send the final REV-B STEP file by Dec 10, 2026 to start CAM programming.
+
+Elena Novak
+Apex CNC
+
+From 1792000000000000203@xxx Wed Dec 02 10:20:00 +0000 2026
+X-GM-THRID: 1792000000000000203
+X-Gmail-Labels: Sent,NPI
+Message-ID: <brg1@kestrel-mfg.example>
+From: Maya Lin <maya.lin@kestrel-mfg.example>
+To: Samir Haddad <samir@precision-bearings.example>
+Subject: Cross-roller bearing & encoder sourcing for NPI-2027-V2
+Date: Wed, 02 Dec 2026 10:20:00 +0000
+Content-Type: text/plain; charset=utf-8
+
+Hi Samir,
+
+Can you confirm stock and delivery for 12 sets of RB4010 cross-roller bearings and 20-bit encoders for NPI-2027-V2?
+
+Thanks,
+Maya
+
+From 1792000000000000203@xxx Thu Dec 03 13:50:00 +0000 2026
+X-GM-THRID: 1792000000000000203
+X-Gmail-Labels: Inbox,NPI
+Message-ID: <brg2@precision-bearings.example>
+In-Reply-To: <brg1@kestrel-mfg.example>
+References: <brg1@kestrel-mfg.example>
+From: Samir Haddad <samir@precision-bearings.example>
+To: Maya Lin <maya.lin@kestrel-mfg.example>
+Subject: Re: Cross-roller bearing & encoder sourcing for NPI-2027-V2
+Date: Thu, 03 Dec 2026 13:50:00 +0000
+Content-Type: text/plain; charset=utf-8
+
+Hi Maya,
+
+Stock confirmed for 12 bearing and encoder sets. I will ship the 12 sets by Dec 11, 2026.
+
+Samir Haddad
+Precision Bearings
+
+From 1792000000000000204@xxx Fri Dec 04 09:05:00 +0000 2026
+X-GM-THRID: 1792000000000000204
+X-Gmail-Labels: Sent,NPI
+Message-ID: <qa1@kestrel-mfg.example>
+From: Maya Lin <maya.lin@kestrel-mfg.example>
+To: Priya Nair <priya@kestrel-mfg.example>, Kenji Watanabe <kenji@kestrel-mfg.example>
+Subject: Pilot QA thermal & endurance test plan (NPI-2027-V2)
+Date: Fri, 04 Dec 2026 09:05:00 +0000
+Content-Type: text/plain; charset=utf-8
+
+Hi Priya,
+
+Please prepare the 48-hour thermal & endurance bench plan for the 10 NPI-2027-V2 pilot units, targeting sign-off by Dec 19, 2026.
+
+Maya
+
+From 1792000000000000204@xxx Mon Dec 07 15:20:00 +0000 2026
+X-GM-THRID: 1792000000000000204
+X-Gmail-Labels: Inbox,NPI
+Message-ID: <qa2@kestrel-mfg.example>
+In-Reply-To: <qa1@kestrel-mfg.example>
+References: <qa1@kestrel-mfg.example>
+From: Priya Nair <priya@kestrel-mfg.example>
+To: Maya Lin <maya.lin@kestrel-mfg.example>, Kenji Watanabe <kenji@kestrel-mfg.example>
+Subject: Re: Pilot QA thermal & endurance test plan (NPI-2027-V2)
+Date: Mon, 07 Dec 2026 15:20:00 +0000
+Content-Type: text/plain; charset=utf-8
+
+Test bench is wired and ready. Note: QA endurance testing is blocked until the 10 prototype CNC housings arrive from Apex CNC. Target sign-off Dec 19, 2026.
+
+Priya Nair
+Quality Engineering

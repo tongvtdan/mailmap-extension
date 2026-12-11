@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-test-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build viewer and check sync
+        run: |
+          python3 scripts/build_viewer.py
+          git diff --exit-code extension/viewer.html
+
+      - name: Build Claude artifact
+        run: |
+          mkdir -p dist/claude-artifact
+          python3 scripts/claude-artifact/patch.py dist/artifact/mailmap.html dist/claude-artifact/mailmap-claude.html
+
+      - name: Run headless unit tests
+        run: |
+          node test/dates.js
+          node test/scan.js
+          node test/extract.js
+          node test/security.js
+          node test/ingest.js
+          node test/cluster.js
+          node test/drift.js
+          node test/drafts.js
+          node test/audit.js
+          node test/attachments.js
+          node test/sync.js
+          node test/stage1.js
+          node test/ai-reader.js
+          node test/draft-back.js
+          node test/outlook-addin.js
+          node test/vault.js
+          node test/i18n.js
+          node test/ocr.js
+          node test/release.js

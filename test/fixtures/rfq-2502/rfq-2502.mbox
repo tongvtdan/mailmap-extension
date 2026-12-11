@@ -1,0 +1,296 @@
+From 1802500000000000001@xxx Mon Oct 05 09:12:00 +0000 2026
+X-GM-THRID: 1802500000000000001
+X-Gmail-Labels: Inbox,Orders
+Message-ID: <t01m1@harborline.example>
+From: Priya Nair <priya.nair@harborline.example>
+To: Ana Ruiz <ana.ruiz@northbend-mfg.example>
+Subject: RFQ-2502 bracket MM-BRK-2502 request for quotation
+Date: Mon, 05 Oct 2026 09:12:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="----=_mm_T01_1"
+
+------=_mm_T01_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Hi Ana,
+
+Please quote RFQ-2502: 120 pcs of MM-BRK-2502 rev B in AL6061-T6 with powder coat RAL 7035. The request is attached.
+We need delivery by 2026-12-04.
+
+Thanks,
+Priya
+------=_mm_T01_1
+Content-Type: text/plain; name="RFQ-2502-request.txt"
+Content-Disposition: attachment; filename="RFQ-2502-request.txt"
+Content-Transfer-Encoding: base64
+
+UkVRVUVTVCBGT1IgUVVPVEFUSU9OIFJGUS0yNTAyCkN1c3RvbWVyOiBIYXJib3JsaW5lIEVxdWlw
+bWVudCAoc3ludGhldGljKQpQYXJ0OiBNTS1CUkstMjUwMiBNb3VudGluZyBCcmFja2V0LCByZXYg
+QgpNYXRlcmlhbDogQUw2MDYxLVQ2LCAzIG1tIHBsYXRlClF1YW50aXR5OiAxMjAgcGNzCkZpbmlz
+aDogcG93ZGVyIGNvYXQsIGNvbG9yIFJBTCA3MDM1ClJlcXVpcmVkIGRlbGl2ZXJ5OiAyMDI2LTEy
+LTA0Cg==
+------=_mm_T01_1--
+
+From 1802500000000000001@xxx Thu Oct 08 14:30:00 +0000 2026
+X-GM-THRID: 1802500000000000001
+X-Gmail-Labels: Inbox,Orders
+Message-ID: <t01m2@northbend-mfg.example>
+In-Reply-To: <t01m1@harborline.example>
+References: <t01m1@harborline.example>
+From: Ana Ruiz <ana.ruiz@northbend-mfg.example>
+To: Priya Nair <priya.nair@harborline.example>
+Subject: Re: RFQ-2502 bracket MM-BRK-2502 request for quotation
+Date: Thu, 08 Oct 2026 14:30:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Hi Priya,
+
+Quote for RFQ-2502: USD 18,600 for 120 pcs of MM-BRK-2502, AL6061-T6, lead time 7 weeks from PO.
+Finish is powder coat RAL 7035; please confirm gloss level.
+
+Regards,
+Ana
+
+From 1802500000000000002@xxx Mon Oct 12 10:05:00 +0000 2026
+X-GM-THRID: 1802500000000000002
+X-Gmail-Labels: Inbox,Orders
+Message-ID: <t02m1@harborline.example>
+From: Priya Nair <priya.nair@harborline.example>
+To: Ana Ruiz <ana.ruiz@northbend-mfg.example>
+Subject: RFQ-2502 finish revision to rev C
+Date: Mon, 12 Oct 2026 10:05:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Ana,
+
+For RFQ-2502 please update the drawing to rev C and use RAL 7035 matte on all 120 pcs.
+
+Priya
+
+From 1802500000000000002@xxx Mon Oct 12 15:40:00 +0000 2026
+X-GM-THRID: 1802500000000000002
+X-Gmail-Labels: Inbox,Orders
+Message-ID: <t02m2@northbend-mfg.example>
+In-Reply-To: <t02m1@harborline.example>
+References: <t02m1@harborline.example>
+From: Ana Ruiz <ana.ruiz@northbend-mfg.example>
+To: Priya Nair <priya.nair@harborline.example>
+Subject: Re: RFQ-2502 finish revision to rev C
+Date: Mon, 12 Oct 2026 15:40:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Priya,
+
+Confirmed for RFQ-2502: MM-BRK-2502 rev C, finish RAL 7035 matte, quantity 120. Price unchanged.
+
+Ana
+
+From 1802500000000000003@xxx Thu Oct 15 08:20:00 +0000 2026
+X-GM-THRID: 1802500000000000003
+X-Gmail-Labels: Inbox,Orders
+Message-ID: <t03m1@harborline.example>
+From: Priya Nair <priya.nair@harborline.example>
+To: Ana Ruiz <ana.ruiz@northbend-mfg.example>
+Subject: PO-2502-4471 customer purchase order for RFQ-2502
+Date: Thu, 15 Oct 2026 08:20:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="----=_mm_T03_1"
+
+------=_mm_T03_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Ana,
+
+Attached is PO-2502-4471 for RFQ-2502. Delivery commitment is 2026-12-04.
+
+Priya
+------=_mm_T03_1
+Content-Type: text/csv; name="PO-2502-4471.csv"
+Content-Disposition: attachment; filename="PO-2502-4471.csv"
+Content-Transfer-Encoding: base64
+
+cG9fbnVtYmVyLGxpbmUscGFydF9udW1iZXIscmV2LGRlc2NyaXB0aW9uLHF0eSxmaW5pc2gsZGVs
+aXZlcnlfZGF0ZQpQTy0yNTAyLTQ0NzEsMSxNTS1CUkstMjUwMixDLE1vdW50aW5nIEJyYWNrZXQs
+MTIwLFJBTCA3MDM1IG1hdHRlLDIwMjYtMTItMDQK
+------=_mm_T03_1--
+
+From 1802500000000000003@xxx Thu Oct 15 11:02:00 +0000 2026
+X-GM-THRID: 1802500000000000003
+X-Gmail-Labels: Inbox,Orders
+Message-ID: <t03m2@northbend-mfg.example>
+In-Reply-To: <t03m1@harborline.example>
+References: <t03m1@harborline.example>
+From: Ana Ruiz <ana.ruiz@northbend-mfg.example>
+To: Priya Nair <priya.nair@harborline.example>
+Subject: Re: PO-2502-4471 customer purchase order for RFQ-2502
+Date: Thu, 15 Oct 2026 11:02:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Priya,
+
+PO-2502-4471 received and accepted. We will start material purchase today.
+
+Ana
+
+From 1802500000000000004@xxx Fri Oct 16 09:00:00 +0000 2026
+X-GM-THRID: 1802500000000000004
+X-Gmail-Labels: Inbox,Orders
+Message-ID: <t04m1@northbend-mfg.example>
+From: Ana Ruiz <ana.ruiz@northbend-mfg.example>
+To: Tomas Lind <orders@alloysupply.example>
+Subject: Raw material purchase AL6061-T6 plate for RFQ-2502
+Date: Fri, 16 Oct 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Tomas,
+
+Please supply 40 sheets of AL6061-T6 3 mm plate for RFQ-2502 (MM-BRK-2502). Need delivery by 2026-10-23.
+
+Ana
+
+From 1802500000000000004@xxx Fri Oct 16 13:45:00 +0000 2026
+X-GM-THRID: 1802500000000000004
+X-Gmail-Labels: Inbox,Orders
+Message-ID: <t04m2@alloysupply.example>
+In-Reply-To: <t04m1@northbend-mfg.example>
+References: <t04m1@northbend-mfg.example>
+From: Tomas Lind <orders@alloysupply.example>
+To: Ana Ruiz <ana.ruiz@northbend-mfg.example>
+Subject: Re: Raw material purchase AL6061-T6 plate for RFQ-2502
+Date: Fri, 16 Oct 2026 13:45:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Ana,
+
+Order confirmed for AL6061-T6 plate, 40 sheets, ship date 2026-10-22. Mill certificate follows with the shipment.
+
+Tomas
+
+From 1802500000000000005@xxx Wed Oct 28 10:15:00 +0000 2026
+X-GM-THRID: 1802500000000000005
+X-Gmail-Labels: Inbox,Orders
+Message-ID: <t05m1@northbend-mfg.example>
+From: Ana Ruiz <ana.ruiz@northbend-mfg.example>
+To: Marcus Hale <sales@kestrelcoat.example>
+Subject: Coating vendor delay for RFQ-2502 MM-BRK-2502
+Date: Wed, 28 Oct 2026 10:15:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="----=_mm_T05_1"
+
+------=_mm_T05_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Marcus,
+
+Sending 120 pcs of MM-BRK-2502 rev C for RFQ-2502. Please coat per the attached specification and confirm return by 2026-11-10.
+
+Ana
+------=_mm_T05_1
+Content-Type: application/pdf; name="coating-spec-KC-7035-B.pdf"
+Content-Disposition: attachment; filename="coating-spec-KC-7035-B.pdf"
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2Jq
+CjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2Jq
+CjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIg
+NzkyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4g
+Pj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAzMDQgPj4Kc3RyZWFtCkJUIC9GMSAxMSBU
+ZiA1MCA3NDAgVGQgMTQgVEwKKEtFU1RSRUwgQ09BVCBTVEFOREFSRCBTUEVDSUZJQ0FUSU9OIEtD
+LTcwMzUtQiAtIHN5bnRoZXRpYyBzYW1wbGUpIFRqIFQqCihTdWJzdHJhdGU6IGFsdW1pbml1bSBh
+bGxveSA2MDYxLVQ2KSBUaiBUKgooRmluaXNoOiBSQUwgNzAzNSBzZW1pLWdsb3NzLCBwb2x5ZXN0
+ZXIgcG93ZGVyLCA2MC04MCB1bSkgVGogVCoKKEN1cmU6IDIwMCBDIGZvciAxMiBtaW51dGVzKSBU
+aiBUKgooU3RhbmRhcmQgdHVybmFyb3VuZDogMTAgd29ya2luZyBkYXlzIGZyb20gcmVjZWlwdCkg
+VGogVCoKRVQKZW5kc3RyZWFtCmVuZG9iago1IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBl
+IC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYSA+PgplbmRvYmoKeHJlZgowIDYKMDAwMDAwMDAw
+MCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAw
+MDExNSAwMDAwMCBuIAowMDAwMDAwMjQxIDAwMDAwIG4gCjAwMDAwMDA1OTYgMDAwMDAgbiAKdHJh
+aWxlcgo8PCAvU2l6ZSA2IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo2NjYKJSVFT0YK
+------=_mm_T05_1--
+
+From 1802500000000000005@xxx Tue Nov 03 09:30:00 +0000 2026
+X-GM-THRID: 1802500000000000005
+X-Gmail-Labels: Inbox,Orders
+Message-ID: <t05m2@kestrelcoat.example>
+In-Reply-To: <t05m1@northbend-mfg.example>
+References: <t05m1@northbend-mfg.example>
+From: Marcus Hale <sales@kestrelcoat.example>
+To: Ana Ruiz <ana.ruiz@northbend-mfg.example>
+Subject: Re: Coating vendor delay for RFQ-2502 MM-BRK-2502
+Date: Tue, 03 Nov 2026 09:30:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Ana,
+
+Our line is backed up after an oven repair. Return date for your coated parts is now 2026-11-19.
+
+Marcus
+
+From 1802500000000000005@xxx Tue Nov 03 12:10:00 +0000 2026
+X-GM-THRID: 1802500000000000005
+X-Gmail-Labels: Inbox,Orders
+Message-ID: <t05m3@northbend-mfg.example>
+In-Reply-To: <t05m2@kestrelcoat.example>
+References: <t05m1@northbend-mfg.example> <t05m2@kestrelcoat.example>
+From: Ana Ruiz <ana.ruiz@northbend-mfg.example>
+To: Marcus Hale <sales@kestrelcoat.example>
+Subject: Re: Coating vendor delay for RFQ-2502 MM-BRK-2502
+Date: Tue, 03 Nov 2026 12:10:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Marcus,
+
+That misses our need-by date for RFQ-2502. Can you expedite or release the parts to us?
+
+Ana
+
+From 1802500000000000011@xxx Tue Oct 20 06:00:00 +0000 2026
+X-GM-THRID: 1802500000000000011
+X-Gmail-Labels: Inbox,Orders
+Message-ID: <n1m1@toolwire.example>
+From: Toolwire Digest <news@toolwire.example>
+To: Ana Ruiz <ana.ruiz@northbend-mfg.example>
+Subject: Weekly tooling digest
+Date: Tue, 20 Oct 2026 06:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+This week: carbide insert pricing, tips for deburring thin plate, and a webinar on shop scheduling.
+Unsubscribe at any time.
+
+From 1802500000000000012@xxx Mon Nov 02 13:00:00 +0000 2026
+X-GM-THRID: 1802500000000000012
+X-Gmail-Labels: Inbox,Orders
+Message-ID: <n2m1@pinworks.example>
+From: Sam Whitaker <sam.whitaker@pinworks.example>
+To: Ana Ruiz <ana.ruiz@northbend-mfg.example>
+Subject: RFQ-2519 hinge pins quote request
+Date: Mon, 02 Nov 2026 13:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Hello Ana,
+
+Could you quote 500 pcs of HP-2519 stainless hinge pin, 304 material, no finish?
+
+Sam

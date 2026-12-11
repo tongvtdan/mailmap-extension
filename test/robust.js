@@ -1,0 +1,38 @@
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs');
+(async () => {
+  const ext = path.resolve('extension');
+  const ctx = await chromium.launchPersistentContext('/tmp/claude-0/mmp' + Date.now(), { headless: true, channel: 'chromium', args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`] });
+  const thread = fs.readFileSync('test/gmail.html', 'utf8');
+  // variant: no h2.hP (subject only in title), message markup still present
+  const bare = thread.replace(/<h2[^>]*>.*?<\/h2>/, '').replace('<title>Inbox (3) - dan@test.com - Gmail</title>', '<title>Falcon launch kit quote - dan@test.com - Gmail</title>');
+  const inbox = '<html><head><title>Inbox (3) - dan@test.com - Gmail</title></head><body><div role="main">inbox list</div></body></html>';
+  let body = inbox;
+  await ctx.route('https://mail.google.com/**', (r) => r.fulfill({ contentType: 'text/html', body }));
+  let [sw] = ctx.serviceWorkers(); if (!sw) sw = await ctx.waitForEvent('serviceworker'); const id = sw.url().split('/')[2];
+  const errors = [];
+  const g = await ctx.newPage(); g.on('pageerror', (e) => errors.push(e.message));
+  await g.goto('https://mail.google.com/mail/u/0/#inbox'); await g.waitForTimeout(800);
+  const p = await ctx.newPage(); p.on('pageerror', (e) => errors.push('panel ' + e.message)); await p.setViewportSize({ width: 380, height: 800 });
+  await p.goto(`chrome-extension://${id}/sidepanel.html`); await p.waitForTimeout(600);
+  console.log('INBOX:', (await p.locator('.empty strong').first().innerText()));
+  assert.match(await p.locator('.empty strong').first().innerText(), /Open one email conversation/);
+  await p.screenshot({ path: 'test/out/panel-inbox.png' });
+  body = thread; await g.goto('about:blank'); await g.goto('https://mail.google.com/mail/u/0/#inbox/FMfcgzQXJWxyzABCDEFG'); await g.waitForTimeout(800);
+  await p.evaluate(() => window.__mmRefresh()); await p.waitForTimeout(300);
+  console.log('THREAD (panel tab active, fallback to gmail tab):', await p.locator('.subject').innerText());
+  assert.match(await p.locator('.subject').innerText(), /Falcon launch kit quote/);
+  body = bare; await g.goto('about:blank'); await g.goto('https://mail.google.com/mail/u/0/#inbox/FMfcgzQXJWxyzZZZZZZZ'); await g.waitForTimeout(800);
+  await p.evaluate(() => window.__mmRefresh()); await p.waitForTimeout(300);
+  console.log('NO-H2 fallback:', await p.locator('.subject').innerText(), '|', await p.locator('.subject + div').innerText());
+  assert.equal(await p.locator('.subject').innerText(), 'Falcon launch kit quote'); assert.match(await p.locator('.subject + div').innerText(), /2 messages/);
+  await p.click('#tabMap'); await p.waitForTimeout(200); console.log('MAP EMPTY:', await p.locator('.empty').innerText());
+  assert.match(await p.locator('.empty').innerText(), /No maps yet/);
+  await p.click('[data-act="goThread"]'); await p.click('[data-act="newMap"]'); await p.waitForTimeout(400);
+  const db = await sw.evaluate(() => MM.load()); console.log('maps', db.maps.map((m) => m.name), 'threads', Object.keys(db.threads));
+  assert.equal(db.maps.length, 1); assert.equal(Object.keys(db.threads).length, 1);
+  await p.screenshot({ path: 'test/out/panel-fallback.png' });
+  assert.deepEqual(errors, []);
+  console.log('errors', errors); await ctx.close();
+  console.log('ROBUST OK');
+})().catch((e) => { console.error(e); process.exit(1); });

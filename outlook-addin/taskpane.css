@@ -1,0 +1,76 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --sunk: #eef1f6;
+  --line: rgba(15, 23, 42, 0.09);
+  --line-strong: rgba(15, 23, 42, 0.16);
+  --fg: #111827;
+  --muted: #4b5563;
+  --faint: #8490a2;
+  --accent: #2563eb;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(37, 99, 235, 0.10);
+  --ok: #15803d;
+  --ok-soft: rgba(21, 128, 61, 0.11);
+  --warn: #b45309;
+  --warn-soft: rgba(217, 119, 6, 0.12);
+  --bad: #dc2626;
+  --bad-soft: rgba(220, 38, 38, 0.11);
+  --font-ui: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-head: -apple-system, BlinkMacSystemFont, "Space Grotesk", "Inter", system-ui, sans-serif;
+  --r: 10px;
+  --r-sm: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117;
+    --surface: #151b23;
+    --sunk: #1c2430;
+    --line: rgba(240, 246, 252, 0.09);
+    --line-strong: rgba(240, 246, 252, 0.17);
+    --fg: #e6edf3;
+    --muted: #9aa4b2;
+    --faint: #6c7684;
+    --accent: #60a5fa;
+    --accent-ink: #0a1220;
+    --accent-soft: rgba(96, 165, 250, 0.14);
+    --ok: #4ade80;
+    --ok-soft: rgba(74, 222, 128, 0.14);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.14);
+    --bad: #f87171;
+    --bad-soft: rgba(248, 113, 113, 0.15);
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: hidden; background: var(--bg); color: var(--fg); font: 13px/1.45 var(--font-ui); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+.tp-header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: var(--surface); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.tp-brand { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.tp-brand h1 { margin: 0; font: 600 14px/1.2 var(--font-head); }
+.tp-badge { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--muted); background: var(--surface); }
+.tp-badge.ok { color: var(--ok); border-color: var(--ok); }
+.tp-badge.warn { color: var(--warn); border-color: var(--warn); }
+.tp-badge.bad { color: var(--bad); border-color: var(--bad); }
+
+.tp-main { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.tp-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; display: flex; flex-direction: column; gap: 8px; overflow-wrap: anywhere; }
+.tp-card h2 { margin: 0; font: 600 14px/1.3 var(--font-head); }
+.tp-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tp-head { justify-content: space-between; }
+.tp-meta { font-size: 12px; color: var(--muted); }
+.tp-faint { font-size: 11.5px; color: var(--faint); }
+.tp-pill { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--sunk); color: var(--fg); }
+.tp-pill.high { background: var(--bad-soft); color: var(--bad); }
+.tp-pill.medium { background: var(--warn-soft); color: var(--warn); }
+.tp-pill.ok { background: var(--ok-soft); color: var(--ok); }
+.tp-risk { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 6px 8px; border-radius: var(--r-sm); background: var(--sunk); }
+.tp-cov.warn { color: var(--warn); font-weight: 500; }
+.tp-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 2px; }
+.tp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 7px 11px; border-radius: var(--r-sm); border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); font: 500 12.5px var(--font-ui); text-decoration: none; cursor: pointer; max-width: 100%; }
+.tp-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.tp-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

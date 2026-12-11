@@ -1,0 +1,28 @@
+# build output
+dist/
+test/out/
+node_modules/
+__pycache__/
+*.pyc
+
+# never commit secrets or personal mail data
+.env
+*.key
+*.pem
+*.mbox
+!test/sample.mbox
+!test/fixtures/rfq-2502/rfq-2502.mbox
+!examples/demo-order/demo-order-po-4108.mbox
+!examples/demo-npi-launch/demo-npi-2027-v2.mbox
+!examples/demo-tradeshow-expo/demo-tradeshow-exp-2027.mbox
+!examples/demo-company-event/demo-company-event-2026.mbox
+mailmap-export*.json
+mailmap_db*.json
+takeout*/
+Takeout*/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

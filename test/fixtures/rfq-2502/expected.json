@@ -1,0 +1,280 @@
+{
+  "fixture": "rfq-2502",
+  "synthetic": true,
+  "account": "ana.ruiz@northbend-mfg.example",
+  "orderRef": "RFQ-2502",
+  "files": {
+    "mbox": "rfq-2502.mbox",
+    "eml": [
+      "eml/T06-01.eml",
+      "eml/T06-02.eml",
+      "eml/T07-01.eml",
+      "eml/T07-02.eml",
+      "eml/T08-01.eml",
+      "eml/T08-02.eml",
+      "eml/T09-01.eml",
+      "eml/T09-02.eml",
+      "eml/T10-01.eml"
+    ]
+  },
+  "terms": {
+    "orderRef": "RFQ-2502",
+    "poNumber": "PO-2502-4471",
+    "partNumber": "MM-BRK-2502",
+    "rev": "C",
+    "material": "AL6061-T6",
+    "quantity": 120,
+    "finishes": [
+      "RAL 7035 matte",
+      "RAL 7035 semi-gloss"
+    ],
+    "poDeliveryDate": "2026-12-04"
+  },
+  "orderThreads": [
+    {
+      "id": "T01",
+      "subject": "RFQ-2502 bracket MM-BRK-2502 request for quotation",
+      "source": "mbox",
+      "gmThreadId": "1802500000000000001",
+      "rootMessageId": "<t01m1@harborline.example>",
+      "messageCount": 2,
+      "attachments": [
+        "RFQ-2502-request.txt"
+      ]
+    },
+    {
+      "id": "T02",
+      "subject": "RFQ-2502 finish revision to rev C",
+      "source": "mbox",
+      "gmThreadId": "1802500000000000002",
+      "rootMessageId": "<t02m1@harborline.example>",
+      "messageCount": 2,
+      "attachments": []
+    },
+    {
+      "id": "T03",
+      "subject": "PO-2502-4471 customer purchase order for RFQ-2502",
+      "source": "mbox",
+      "gmThreadId": "1802500000000000003",
+      "rootMessageId": "<t03m1@harborline.example>",
+      "messageCount": 2,
+      "attachments": [
+        "PO-2502-4471.csv"
+      ]
+    },
+    {
+      "id": "T04",
+      "subject": "Raw material purchase AL6061-T6 plate for RFQ-2502",
+      "source": "mbox",
+      "gmThreadId": "1802500000000000004",
+      "rootMessageId": "<t04m1@northbend-mfg.example>",
+      "messageCount": 2,
+      "attachments": []
+    },
+    {
+      "id": "T05",
+      "subject": "Coating vendor delay for RFQ-2502 MM-BRK-2502",
+      "source": "mbox",
+      "gmThreadId": "1802500000000000005",
+      "rootMessageId": "<t05m1@northbend-mfg.example>",
+      "messageCount": 3,
+      "attachments": [
+        "coating-spec-KC-7035-B.pdf"
+      ]
+    },
+    {
+      "id": "T06",
+      "subject": "Sub-vendor switch for remaining RFQ-2502 coating",
+      "source": "eml",
+      "rootMessageId": "<t06m1@northbend-mfg.example>",
+      "messageCount": 2,
+      "attachments": []
+    },
+    {
+      "id": "T07",
+      "subject": "First-article approval MM-BRK-2502 rev C",
+      "source": "eml",
+      "rootMessageId": "<t07m1@northbend-mfg.example>",
+      "messageCount": 2,
+      "attachments": []
+    },
+    {
+      "id": "T08",
+      "subject": "QC flatness rework and split shipment RFQ-2502",
+      "source": "eml",
+      "rootMessageId": "<t08m1@northbend-mfg.example>",
+      "messageCount": 2,
+      "attachments": [
+        "flatness-report-lot-2502.csv"
+      ]
+    },
+    {
+      "id": "T09",
+      "subject": "Freight booking for RFQ-2502 shipment 1 of 2",
+      "source": "eml",
+      "rootMessageId": "<t09m1@northbend-mfg.example>",
+      "messageCount": 2,
+      "attachments": []
+    },
+    {
+      "id": "T10",
+      "subject": "Invoice INV-2502-01 for PO-2502-4471",
+      "source": "eml",
+      "rootMessageId": "<t10m1@northbend-mfg.example>",
+      "messageCount": 1,
+      "attachments": []
+    }
+  ],
+  "noiseThreads": [
+    {
+      "id": "N1",
+      "subject": "Weekly tooling digest",
+      "source": "mbox",
+      "gmThreadId": "1802500000000000011",
+      "rootMessageId": "<n1m1@toolwire.example>",
+      "messageCount": 1,
+      "attachments": []
+    },
+    {
+      "id": "N2",
+      "subject": "RFQ-2519 hinge pins quote request",
+      "source": "mbox",
+      "gmThreadId": "1802500000000000012",
+      "rootMessageId": "<n2m1@pinworks.example>",
+      "messageCount": 1,
+      "attachments": []
+    }
+  ],
+  "attachments": [
+    {
+      "filename": "RFQ-2502-request.txt",
+      "contentType": "text/plain",
+      "bytes": 232,
+      "sha256": "f23d2c0075b4b6b390a0d83d421bc4da04e9c37d9a13a1de28f1d7ea94df026b",
+      "threadId": "T01"
+    },
+    {
+      "filename": "PO-2502-4471.csv",
+      "contentType": "text/csv",
+      "bytes": 144,
+      "sha256": "8925cfd26c1da0e8c3d3e0b5a61a26f777424e3aef64eec7feb29a608185c61f",
+      "threadId": "T03"
+    },
+    {
+      "filename": "flatness-report-lot-2502.csv",
+      "contentType": "text/csv",
+      "bytes": 125,
+      "sha256": "618e2ccb37619be94409a54a72e17bf29db2f13df508240d9946b0cb3eb0a5b1",
+      "threadId": "T08"
+    },
+    {
+      "filename": "coating-spec-KC-7035-B.pdf",
+      "contentType": "application/pdf",
+      "bytes": 849,
+      "sha256": "06196cf3be4f791e8f646f25cf6db8120abc08eeb37d1f68661b5802a7b53fdc",
+      "threadId": "T05"
+    }
+  ],
+  "driftAlerts": [
+    {
+      "id": "finish-conflict",
+      "type": "finish_conflict",
+      "values": [
+        "RAL 7035 matte",
+        "RAL 7035 semi-gloss"
+      ],
+      "sides": [
+        {
+          "threadId": "T02",
+          "messageId": "<t02m2@northbend-mfg.example>",
+          "date": "2026-10-12",
+          "quote": "finish RAL 7035 matte"
+        },
+        {
+          "threadId": "T05",
+          "messageId": "<t05m1@northbend-mfg.example>",
+          "attachment": "coating-spec-KC-7035-B.pdf",
+          "date": "2026-10-28",
+          "quote": "RAL 7035 semi-gloss"
+        }
+      ]
+    },
+    {
+      "id": "schedule-slip",
+      "type": "schedule_slip",
+      "values": [
+        "2026-11-19",
+        "2026-11-10"
+      ],
+      "sides": [
+        {
+          "threadId": "T05",
+          "messageId": "<t05m2@kestrelcoat.example>",
+          "date": "2026-11-03",
+          "quote": "Return date for your coated parts is now 2026-11-19"
+        },
+        {
+          "threadId": "T05",
+          "messageId": "<t05m1@northbend-mfg.example>",
+          "date": "2026-10-28",
+          "quote": "return by 2026-11-10"
+        }
+      ]
+    },
+    {
+      "id": "rework-after-po",
+      "type": "schedule_risk",
+      "values": [
+        "2026-12-11",
+        "2026-12-04"
+      ],
+      "sides": [
+        {
+          "threadId": "T08",
+          "messageId": "<t08m1@northbend-mfg.example>",
+          "date": "2026-11-30",
+          "quote": "Rework would finish by 2026-12-11"
+        },
+        {
+          "threadId": "T03",
+          "messageId": "<t03m1@harborline.example>",
+          "date": "2026-10-15",
+          "quote": "Delivery commitment is 2026-12-04"
+        }
+      ]
+    }
+  ],
+  "openQuestions": [
+    {
+      "threadId": "T05",
+      "messageId": "<t05m3@northbend-mfg.example>",
+      "quote": "Can you expedite or release the parts to us?",
+      "awaiting": "sales@kestrelcoat.example"
+    },
+    {
+      "threadId": "T08",
+      "messageId": "<t08m2@northbend-mfg.example>",
+      "quote": "Can you confirm this is acceptable?",
+      "awaiting": "priya.nair@harborline.example"
+    }
+  ],
+  "expectedCluster": {
+    "status": "proposed",
+    "threadIds": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "excludedThreadIds": [
+      "N1",
+      "N2"
+    ]
+  }
+}

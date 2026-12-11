@@ -1,0 +1,16 @@
+Message-ID: <t08m2@northbend-mfg.example>
+In-Reply-To: <t08m1@northbend-mfg.example>
+References: <t08m1@northbend-mfg.example>
+From: Ana Ruiz <ana.ruiz@northbend-mfg.example>
+To: Priya Nair <priya.nair@harborline.example>
+Subject: Re: QC flatness rework and split shipment RFQ-2502
+Date: Mon, 30 Nov 2026 15:15:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Priya,
+
+For RFQ-2502 we propose a split shipment: 114 pcs ship on 2026-12-02 and the remaining 6 pcs ship after rework. Can you confirm this is acceptable?
+
+Ana

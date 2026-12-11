@@ -1,0 +1,56 @@
+const assert = require('node:assert/strict');
+// v0.6: read emails for decisions / tasks / deadlines, Brief view, Claude reading (mocked)
+const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs');
+(async () => {
+  const ext = path.resolve('extension');
+  const ctx = await chromium.launchPersistentContext('/tmp/claude-0/mm6' + Date.now(), { headless: true, channel: 'chromium', args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`] });
+  await ctx.route('https://mail.google.com/**', (r) => r.fulfill({ contentType: 'text/html', body: fs.readFileSync('test/gmail.html', 'utf8') }));
+  let apiBody = null;
+  await ctx.route('https://api.anthropic.com/**', (r) => {
+    const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'POST, OPTIONS' };
+    if (r.request().method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors });
+    apiBody = JSON.parse(r.request().postData());
+    const text = JSON.stringify({ items: [{ m: 'M1', type: 'commitment', kind: 'deadline', quote: 'delivery 10 business days', text: 'Lee delivers kits within 10 business days', due: '2026-12-01', owner: 'Lee' }] });
+    r.fulfill({ status: 200, headers: Object.assign({ 'content-type': 'application/json' }, cors), body: JSON.stringify({ id: 'm', type: 'message', role: 'assistant', model: 'claude-opus-5-5', stop_reason: 'end_turn', content: [{ type: 'text', text }], usage: { input_tokens: 1, output_tokens: 1 } }) });
+  });
+  let [sw] = ctx.serviceWorkers(); if (!sw) sw = await ctx.waitForEvent('serviceworker'); const id = sw.url().split('/')[2];
+  const errors = [];
+  const g = await ctx.newPage(); g.on('pageerror', (e) => errors.push('gmail ' + e.message));
+  await g.goto('https://mail.google.com/mail/u/0/#inbox/FMfcgzQXJWxyzABCDEFG'); await g.waitForTimeout(900);
+  const p = await ctx.newPage(); p.on('pageerror', (e) => errors.push('panel ' + e.message)); await p.setViewportSize({ width: 400, height: 1200 });
+  await p.goto(`chrome-extension://${id}/sidepanel.html`); await p.waitForTimeout(700);
+  await p.click('[data-act="newMap"]'); await p.waitForTimeout(600);
+  const found = await p.locator('.sugg.cand').allInnerTexts(); console.log('found in email:', found.map((x) => x.split('\n').filter(Boolean).slice(0, 2).join(' / ')));
+  assert.equal(found.length, 3);
+  await p.screenshot({ path: 'test/out/6-panel.png', fullPage: true });
+  await p.locator('[data-act="addFound"]').first().click(); await p.waitForTimeout(400);
+  let db = await sw.evaluate(() => MM.load()); console.log('items:', db.items.map((i) => i.type + ':' + i.text + ':' + (i.due || '')));
+  console.log('found left:', await p.locator('.sugg.cand').count());
+  assert.equal(db.items.length, 1); assert.equal(await p.locator('.sugg.cand').count(), 2);
+  // Claude read (mocked)
+  await sw.evaluate(() => chrome.storage.local.set({ mailmap_ai_v1: { enabled: true, key: 'sk-ant-test-9999' } }));
+  await p.evaluate(() => { chrome.permissions.contains = async () => true; }); await p.waitForTimeout(400);
+  await p.click('[data-act="aiRead"]'); await p.waitForTimeout(2500);
+  console.log('claude sent msgs:', apiBody && apiBody.messages[0].content.split('---').length, 'found now:', (await p.locator('.sugg.cand').allInnerTexts()).map((x) => x.split('\n')[0]).join(' | '), 'err', await p.locator('[style*="--bad"]').allInnerTexts());
+  assert.ok(apiBody, 'Claude read called'); assert.deepEqual(await p.locator('[style*="--bad"]').allInnerTexts(), []);
+  assert.ok(apiBody.messages[0].content.includes('<untrusted_email_data'), 'email fenced');
+  const v = await ctx.newPage(); v.on('pageerror', (e) => errors.push('viewer ' + e.message)); await v.setViewportSize({ width: 1400, height: 900 });
+  await v.goto(`chrome-extension://${id}/viewer.html`); await v.waitForTimeout(700);
+  console.log('default view:', await v.locator('#viewSeg [aria-pressed="true"]').innerText(), '| brief sections:', (await v.locator('.bsec h3').allInnerTexts()).join(', '));
+  await v.screenshot({ path: 'test/out/6-brief.png' });
+  await v.click('[data-act="railTab"][data-r="sugg"]'); await v.waitForTimeout(200);
+  console.log('viewer cands:', await v.locator('.rail .sugg.cand').count());
+  assert.ok(await v.locator('.rail .sugg.cand').count() > 0);
+  await v.click('[data-act="view"][data-v="timeline"]'); await v.waitForTimeout(250);
+  console.log('timeline cmarks', await v.locator('.cmark').count(), 'flags', await v.locator('.flag').count());
+  await v.screenshot({ path: 'test/out/6-timeline.png' });
+  await v.click('[data-act="view"][data-v="kanban"]'); await v.waitForTimeout(250);
+  console.log('kanban suggested:', await v.locator('.ksug .kcard').count());
+  await v.locator('.ksug [data-act="acceptItem"]').first().click(); await v.waitForTimeout(400);
+  db = await sw.evaluate(() => MM.load()); console.log('items now', db.items.length, 'ksug', await v.locator('.ksug .kcard').count());
+  assert.equal(db.items.length, 2);
+  await v.screenshot({ path: 'test/out/6-kanban.png' });
+  assert.deepEqual(errors, []);
+  console.log('errors', errors); await ctx.close();
+  console.log('V6 OK');
+})().catch((e) => { console.error(e); process.exit(1); });
