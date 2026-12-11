@@ -6,6 +6,7 @@
   const esc = MM.esc;
   const tr = (k, p) => MMi18n.t(k, p);
   const te = (k, p) => MM.esc(tr(k, p));
+  const rdText = (rd) => (rd.summaryKey ? tr(rd.summaryKey, rd.summaryParams) : rd.summary);
   const LABELS = MM.LINK_LABELS;
   const KIND = { deadline: 'Deadline', action: 'Task' };
   const AV_COLORS = ['#2563eb', '#7c3aed', '#0891b2', '#15803d', '#d97706', '#dc2626', '#4f46e5', '#64748b'];
@@ -61,7 +62,7 @@
     const st = MM.itemState(S.db, i);
     const stPill = st.state === 'waiting' ? '<span class="pill">' + te('Waiting') + '</span>' : st.state === 'review' ? '<span class="pill soon">' + te('Needs review') + '</span>' : i.resolvedBy ? `<span class="pill ok">${te('Resolved by reply {date}', { date: MM.fmtDate(i.resolvedBy.date) })}</span>` : '';
     const rd = MM.itemReadiness(S.db, i);
-    const rdPill = rd.state === 'blocked' ? `<span class="pill overdue" title="${esc(rd.summary)}">${te('Blocked')}</span>` : rd.state === 'ready' ? `<span class="pill ok" title="${esc(rd.summary)}">${te('Ready')}</span>` : '';
+    const rdPill = rd.state === 'blocked' ? `<span class="pill overdue" title="${esc(rdText(rd))}">${te('Blocked')}</span>` : rd.state === 'ready' ? `<span class="pill ok" title="${esc(rdText(rd))}">${te('Ready')}</span>` : '';
     const fu = i.followUp && i.status !== 'done' ? `<span class="pill ${new Date(i.followUp) <= new Date() ? 'overdue' : ''}">⏰ ${MM.fmtDate(i.followUp, true)}</span>` : '';
     const review = st.state === 'review' ? `<div class="review"><div class="small"><b>${te('New reply')}</b> ${te('from {name}', { name: st.candidate.fromName || st.candidate.from })} · ${MM.fmtDate(st.candidate.date)}: ${esc((st.candidate.snippet || '').slice(0, 140))}</div>
       <div class="row"><button class="small primary" data-act="resolveBy" data-mid="${esc(st.candidate.id)}">${te('Resolved by this reply')}</button><button class="small" data-act="stillWaiting" data-date="${esc(st.candidate.date)}">${te('Still waiting')}</button></div></div>` : '';
@@ -128,7 +129,7 @@
         const curNames = (x.thread.mapIds || []).filter((id) => id !== m.id).map((id) => (S.db.maps.find((mp) => mp.id === id) || {}).name).filter(Boolean);
         return `<div class="sugg"><div class="sl">${esc(MM.normSubject(x.thread.subject).slice(0, 50))}</div>${curNames.length ? `<div class="small muted">${te('Currently in: {names}', { names: curNames.join(', ') })}</div>` : ''}<ul class="why small muted">${x.reasons.slice(0, 3).map((r) => `<li>${esc(r)}</li>`).join('')}</ul><div class="row"><button type="button" class="small primary" data-act="switchSuggThread" data-key="${esc(x.key)}">${te('Switch to this map')}</button><button type="button" class="small ghost" data-act="addSuggThread" data-key="${esc(x.key)}" title="${te('Keep in current map and also add here')}">${te('Also add')}</button></div></div>`;
       }).join('')}</div>` : ''}
-      ${sg.queries.length ? `<div><h3>${te('Find more in Gmail')}</h3><div class="small muted">${deps.inExt ? te('Opens a Gmail search. The side panel then ranks the results against this map.') : te('Copies the search. Paste it into Gmail.')}</div><div class="qchips">${sg.queries.map((q) => `<button class="chipbtn" data-act="runQuery" data-q="${esc(q.q)}" title="${esc(q.why + ': ' + q.q)}">${q.source === 'ai' ? '✦ ' : ''}${esc(q.label)}</button>`).join('')}</div></div>` : ''}
+      ${sg.queries.length ? `<div><h3>${te('Find more in Gmail')}</h3><div class="small muted">${deps.inExt ? te('Opens a Gmail search. The side panel then ranks the results against this map.') : te('Copies the search. Paste it into Gmail.')}</div><div class="qchips">${sg.queries.map((q) => `<button class="chipbtn" data-act="runQuery" data-q="${esc(q.q)}" title="${esc((q.whyKey ? tr(q.whyKey, q.whyParams) : q.why) + ': ' + q.q)}">${q.source === 'ai' ? '✦ ' : ''}${esc(q.labelKey ? tr(q.labelKey) : q.label)}</button>`).join('')}</div></div>` : ''}
       ${dismissed.length ? `<details class="mm-details"><summary>${te('Dismissed suggestions ({n})', { n: S.db.dismissed.length })}</summary><div class="stack">${dismissed.map((id) => `<div class="row small" style="justify-content:space-between"><span class="muted">${esc(id.slice(0, 32))}</span><button class="ghost small" data-act="restoreDismissed" data-id="${esc(id)}">${te('Restore')}</button></div>`).join('')}</div></details>` : ''}
     </div>`;
   }
@@ -306,7 +307,7 @@
       </details>`;
     }).join('');
     const tRd = MM.readinessOf(S.db, m.id, t.key);
-    const tRdHtml = tRd.state !== 'none' ? `<div class="row" id="railReadiness"><span class="pill ${tRd.state === 'blocked' ? 'overdue' : 'ok'}">${tRd.state === 'blocked' ? te('Blocked') : te('Ready')}</span><span class="small muted">${esc(tRd.summary)}</span></div>` : '';
+    const tRdHtml = tRd.state !== 'none' ? `<div class="row" id="railReadiness"><span class="pill ${tRd.state === 'blocked' ? 'overdue' : 'ok'}">${tRd.state === 'blocked' ? te('Blocked') : te('Ready')}</span><span class="small muted">${esc(rdText(tRd))}</span></div>` : '';
     el.innerHTML = `<div class="rail-head"><button class="small" data-act="back">${te('← Ledger')}</button><span class="grow"></span>${safeUrl ? `<a class="small" href="${esc(safeUrl)}" target="_blank" rel="noopener">${te('Open in Gmail ↗')}</a>` : ''}</div>
       <div class="rail-body stack">
         <div><h2 style="overflow-wrap:anywhere">${esc(t.subject)}</h2><div class="small muted">${ppl.map((p) => esc(p.name || p.email)).join(', ') || te('No participants')}</div></div>

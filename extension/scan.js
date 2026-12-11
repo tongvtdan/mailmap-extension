@@ -179,12 +179,13 @@
     const q = (v) => /[\s\-\/]/.test(v) ? '"' + v + '"' : v;
     const out = [];
     const ids = top('ids', 6);
-    if (ids.length > 1) out.push({ q: ids.map(q).join(' OR '), label: 'All reference numbers', why: 'Any email that mentions one of this project\'s numbers' });
-    ids.slice(0, 4).forEach((v) => out.push({ q: q(v), label: v, why: 'Reference number found in ' + df['ids:' + v] + ' thread' + (df['ids:' + v] > 1 ? 's' : '') }));
-    top('grades', 2).forEach((v) => out.push({ q: q(v) + (ids[0] ? ' OR ' + q(ids[0]) : ''), label: v, why: 'Material grade, finds material purchase threads' }));
-    const qty = top('qty', 1)[0]; if (qty) out.push({ q: '"' + qty + '"', label: qty, why: 'Same quantity, finds vendor quotes for this job' });
+    if (ids.length > 1) out.push({ q: ids.map(q).join(' OR '), label: 'All reference numbers', labelKey: 'All reference numbers', why: 'Any email that mentions one of this project\'s numbers', whyKey: 'Any email that mentions one of this project\'s numbers' });
+    ids.slice(0, 4).forEach((v) => out.push({ q: q(v), label: v, why: 'Reference number found in ' + df['ids:' + v] + ' thread' + (df['ids:' + v] > 1 ? 's' : ''),
+      whyKey: df['ids:' + v] > 1 ? 'Reference number found in {n} threads' : 'Reference number found in {n} thread', whyParams: { n: df['ids:' + v] } }));
+    top('grades', 2).forEach((v) => out.push({ q: q(v) + (ids[0] ? ' OR ' + q(ids[0]) : ''), label: v, why: 'Material grade, finds material purchase threads', whyKey: 'Material grade, finds material purchase threads' }));
+    const qty = top('qty', 1)[0]; if (qty) out.push({ q: '"' + qty + '"', label: qty, why: 'Same quantity, finds vendor quotes for this job', whyKey: 'Same quantity, finds vendor quotes for this job' });
     const doms = new Map(); feats.forEach((f) => f.domains.forEach((d) => doms.set(d, (doms.get(d) || 0) + 1)));
-    [...doms.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).forEach(([d]) => out.push({ q: 'from:' + d + ' OR to:' + d, label: d, why: 'Everything with this company' }));
+    [...doms.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).forEach(([d]) => out.push({ q: 'from:' + d + ' OR to:' + d, label: d, why: 'Everything with this company', whyKey: 'Everything with this company' }));
     const seen = new Set(); return out.filter((x) => !seen.has(x.q) && seen.add(x.q)).slice(0, 8);
   }
 

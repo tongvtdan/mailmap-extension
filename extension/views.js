@@ -7,6 +7,7 @@
   // Resolved at render time (never at load): the viewer and tests may load this file before/without i18n.js.
   const tr = (k, p) => (typeof MMi18n === 'object' && MMi18n ? MMi18n.t(k, p) : String(k).replace(/\{(\w+)\}/g, (m, n) => (p && Object.prototype.hasOwnProperty.call(p, n) ? p[n] : m)));
   const te = (k, p) => esc(tr(k, p));
+  const rdText = (rd) => (rd.summaryKey ? tr(rd.summaryKey, rd.summaryParams) : rd.summary);
   const msgs = (n) => (n === 1 ? te('{n} msg', { n }) : te('{n} msgs', { n }));
   const cut = (s, n) => { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
   const typeColor = (t) => `var(--${MM.safeType(t)})`;
@@ -310,7 +311,7 @@
       const t = i.evidence && db.threads[i.evidence.threadKey]; const ds = dueState(i);
       const type = MM.safeType(i.type); const ty = MM.TYPES[type] || MM.TYPES.note;
       const rd = MM.itemReadiness(db, i);
-      const rdPill = rd.state === 'blocked' ? `<span class="pill overdue" title="${esc(rd.summary)}">${te('Blocked')}</span>` : rd.state === 'ready' ? `<span class="pill ok" title="${esc(rd.summary)}">${te('Ready')}</span>` : '';
+      const rdPill = rd.state === 'blocked' ? `<span class="pill overdue" title="${esc(rdText(rd))}">${te('Blocked')}</span>` : rd.state === 'ready' ? `<span class="pill ok" title="${esc(rdText(rd))}">${te('Ready')}</span>` : '';
       return `<div class="kcard ${hl === i.id ? 'hl' : ''}" draggable="${type === 'commitment' || type === 'question'}" data-id="${esc(i.id)}" tabindex="0">
         <div class="row" style="gap:6px;align-items:flex-start"><span class="glyph g-${type}">${ty.glyph}</span><div class="kt">${esc(i.text)}</div></div>
         <div class="meta">${[i.owner ? esc(i.owner) : '', i.due ? `<span class="pill ${ds}">${ds === 'overdue' ? te('Overdue') + ' · ' : te('Due') + ' '}${MM.fmtDate(i.due + 'T12:00:00')}</span>` : '', rdPill, MM.fmtDate(itemDate(i))].filter(Boolean).join(' · ')}</div>
@@ -389,7 +390,7 @@
     const decisions = visItems.filter((i) => i.type === 'decision').sort((a, b) => itemDate(b).localeCompare(itemDate(a)));
     const review = open.map((i) => Object.assign({ i }, MM.itemState(db, i))).filter((x) => x.state === 'review');
     const blockedThreads = visThreads.map((t) => ({ t, r: MM.readinessOf(db, map.id, t.key) })).filter((x) => x.r.state === 'blocked');
-    const rdPill = (i) => { const r = MM.itemReadiness(db, i); return r.state === 'blocked' ? `<span class="pill overdue" title="${esc(r.summary)}">${te('Blocked')}</span>` : r.state === 'ready' ? `<span class="pill ok" title="${esc(r.summary)}">${te('Ready')}</span>` : ''; };
+    const rdPill = (i) => { const r = MM.itemReadiness(db, i); return r.state === 'blocked' ? `<span class="pill overdue" title="${esc(rdText(r))}">${te('Blocked')}</span>` : r.state === 'ready' ? `<span class="pill ok" title="${esc(rdText(r))}">${te('Ready')}</span>` : ''; };
     const fuDue = open.filter((i) => i.followUp && new Date(i.followUp) <= now + day).sort((a, b) => a.followUp.localeCompare(b.followUp));
     const newDec = visCands.filter((c) => c.type === 'decision').length;
     const lastAct = statAll.map((x) => x.m && x.m.date).filter(Boolean).sort().pop();
@@ -409,7 +410,7 @@
       ${review.length ? `<section class="bsec alert"><h3>${te('New replies on what you\'re waiting for · {n}', { n: review.length })}</h3>${review.map((x) => { const rtype = MM.safeType(x.i.type); const rty = MM.TYPES[rtype] || MM.TYPES.note; return `<div class="brow" data-id="${esc(x.i.id)}"><div class="grow"><span class="glyph g-${rtype}">${rty.glyph}</span> ${esc(cut(x.i.text, 110))}<div class="small muted">${te('{name} replied {date}:', { name: x.candidate.fromName || x.candidate.from, date: MM.fmtDate(x.candidate.date) })} ${esc(cut(x.candidate.snippet || '', 120))}</div>
         <div class="row" style="margin-top:4px"><button class="small primary" data-act="resolveBy" data-mid="${esc(x.candidate.id)}">${te('Resolved by this reply')}</button><button class="small" data-act="stillWaiting" data-date="${esc(x.candidate.date)}">${te('Still waiting')}</button></div></div></div>`; }).join('')}</section>` : ''}
       ${fuDue.length ? `<section class="bsec"><h3>${te('Follow-ups due · {n}', { n: fuDue.length })}</h3>${fuDue.map((i) => row(`⏰ ${esc(cut(i.text, 110))}`, `<span class="pill ${new Date(i.followUp) <= now ? 'overdue' : ''}">${MM.fmtDate(i.followUp, true)}</span>`)).join('')}</section>` : ''}
-      ${blockedThreads.length ? `<section class="bsec alert" id="briefBlocked"><h3>${te('Blocked by prerequisites · {n}', { n: blockedThreads.length })}</h3>${blockedThreads.map((x) => row(`${link(x.t)}<div class="small muted">${esc(x.r.summary)}</div>`, '<span class="pill overdue">' + te('Blocked') + '</span>')).join('')}</section>` : ''}
+      ${blockedThreads.length ? `<section class="bsec alert" id="briefBlocked"><h3>${te('Blocked by prerequisites · {n}', { n: blockedThreads.length })}</h3>${blockedThreads.map((x) => row(`${link(x.t)}<div class="small muted">${esc(rdText(x.r))}</div>`, '<span class="pill overdue">' + te('Blocked') + '</span>')).join('')}</section>` : ''}
       ${auditSections({ db, map, audit, strict, busy: auditBusy, edits: draftEdits, linkFor: link, reviewProvider, canStageDraft, stagedDrafts })}
       <div class="bgrid">
         ${sec(te('Your move'), reply.length, reply.map((x) => row(`${link(x.t)}<div class="small muted">${who(x.m)}: ${esc(cut(x.m.snippet || '', 110))}</div>`, ago(x.m.date), x.age > 3 ? 'late' : '')).join(''), te('Nobody is waiting on you.'))}

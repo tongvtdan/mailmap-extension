@@ -6,6 +6,9 @@
   const esc = MM.esc;
   const tr = MMi18n.t; // plain text
   const te = (k, p) => esc(tr(k, p)); // HTML-escaped, for template literals
+  const rdText = (rd) => (rd.summaryKey ? tr(rd.summaryKey, rd.summaryParams) : rd.summary);
+  const qLabel = (x) => (x.labelKey ? tr(x.labelKey) : x.label);
+  const qWhy = (x) => (x.whyKey ? tr(x.whyKey, x.whyParams) : x.why);
   const nanoTxt = (k) => ({
     available: tr('✓ Ready on this computer.'),
     downloadable: tr('Supported here. The model (a few GB) downloads the first time; press “Download model”.'),
@@ -57,7 +60,7 @@
     const quote = i.evidence && i.evidence.quote && i.evidence.quote !== i.text ? `<div class="quote">“${esc(i.evidence.quote.slice(0, 220))}”</div>` : '';
     const st = MM.itemState(S.db, i);
     const rd = MM.itemReadiness(S.db, i);
-    const rdPill = rd.state === 'blocked' ? `<span class="pill overdue" title="${esc(rd.summary)}">${te('Blocked')}</span>` : rd.state === 'ready' ? `<span class="pill ok" title="${esc(rd.summary)}">${te('Ready')}</span>` : '';
+    const rdPill = rd.state === 'blocked' ? `<span class="pill overdue" title="${esc(rdText(rd))}">${te('Blocked')}</span>` : rd.state === 'ready' ? `<span class="pill ok" title="${esc(rdText(rd))}">${te('Ready')}</span>` : '';
     const fu = i.followUp && i.status !== 'done' ? `<span class="pill ${new Date(i.followUp) <= new Date() ? 'overdue' : ''}">⏰ ${MM.fmtDate(i.followUp, true)}</span>` : '';
     const review = st.state === 'review' ? `<div class="review"><div class="small"><b>${te('New reply')}</b> ${te('from {name}', { name: st.candidate.fromName || st.candidate.from })} · ${MM.fmtDate(st.candidate.date)}: ${esc((st.candidate.snippet || '').slice(0, 120))}</div>
       <div class="row"><button class="small primary" data-act="resolveBy" data-mid="${esc(st.candidate.id)}">${te('Resolved by this reply')}</button><button class="small" data-act="stillWaiting" data-date="${esc(st.candidate.date)}">${te('Still waiting')}</button></div></div>` : '';
@@ -88,11 +91,11 @@
     const q = S.relQ != null && S.relFor === t.key ? S.relQ : MM.relatedQuery(t.subject);
     const ids = MM.extractIds(MM.normSubject(t.subject));
     return `<section class="card"><h3>${te('Find related emails')}</h3>
-      <div class="small muted">Search Gmail for other threads in this project${ids.length ? ' by reference number' : ' by subject'}. Add material, sub-vendor or shipping threads too: search for them, tick them, add.</div>
+      <div class="small muted">${ids.length ? te('Search Gmail for other threads in this project by reference number. Add material, sub-vendor or shipping threads too: search for them, tick them, add.') : te('Search Gmail for other threads in this project by subject. Add material, sub-vendor or shipping threads too: search for them, tick them, add.')}</div>
       <div class="row"><input id="relQ" class="grow" value="${esc(q)}" data-key="${esc(t.key)}"><button class="primary" data-act="searchRelated" data-map="${esc(target)}">${te('Search Gmail')}</button></div>
       ${(() => { const qs = MMScan.suggestQueries(S.db, target).concat((((S.db.aiSugg || {})[target] || {}).queries) || []).filter((x) => x.q !== q).slice(0, 6);
-        return qs.length ? `<div class="small muted">${te('Smart searches from this map')}</div><div class="qchips">${qs.map((x) => `<button class="chipbtn" data-act="useQuery" data-q="${esc(x.q)}" data-map="${esc(target)}" title="${esc(x.why + ': ' + x.q)}">${x.source === 'ai' ? '✦ ' : ''}${esc(x.label)}</button>`).join('')}</div>` : ''; })()}
-      ${ids.length ? `<div class="small faint">Auto-add keywords on this map: ${esc(((deps.mapById(target) || {}).rules || {}).keywords ? deps.mapById(target).rules.keywords.join(', ') || 'none' : 'none')}</div>` : ''}
+        return qs.length ? `<div class="small muted">${te('Smart searches from this map')}</div><div class="qchips">${qs.map((x) => `<button class="chipbtn" data-act="useQuery" data-q="${esc(x.q)}" data-map="${esc(target)}" title="${esc(qWhy(x) + ': ' + x.q)}">${x.source === 'ai' ? '✦ ' : ''}${esc(qLabel(x))}</button>`).join('')}</div>` : ''; })()}
+      ${ids.length ? `<div class="small faint">${te('Auto-add keywords on this map: {list}', { list: (((deps.mapById(target) || {}).rules || {}).keywords || []).join(', ') || tr('none') })}</div>` : ''}
     </section>`;
   }
 
@@ -267,7 +270,7 @@
 
     const mapRds = mapIds.map((id) => MM.readinessOf(S.db, id, t.key)).filter((r) => r.state !== 'none');
     const spRd = mapRds.find((r) => r.state === 'blocked') || mapRds[0];
-    const spRdHtml = spRd ? `<div id="spReadiness" class="row small"><span class="pill ${spRd.state === 'blocked' ? 'overdue' : 'ok'}">${spRd.state === 'blocked' ? te('Blocked') : te('Ready')}</span><span class="muted">${esc(spRd.summary)}</span></div>` : '';
+    const spRdHtml = spRd ? `<div id="spReadiness" class="row small"><span class="pill ${spRd.state === 'blocked' ? 'overdue' : 'ok'}">${spRd.state === 'blocked' ? te('Blocked') : te('Ready')}</span><span class="muted">${esc(rdText(spRd))}</span></div>` : '';
     const pendingMatch = MM.matchPendingCompose(S.db, t);
     const pendingMap = pendingMatch ? deps.mapById(pendingMatch.mapId) : null;
     const pendingBanner = pendingMatch && pendingMap ? `<div id="pendingComposeBanner" class="suggest" role="region" aria-label="${te('Bind started email')}"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:${MM.safeColor(pendingMap.color)}"></span><div class="grow"><b>${te('Bind started email to “{name}”?', { name: pendingMap.name })}</b><div class="small muted">${pendingMatch.sourceThreadKey ? te('Links as “{label}”', { label: tr(pendingMatch.linkLabel) }) : te('Matches pending compose subject')}</div></div><div class="suggest-acts"><button type="button" class="primary small" data-act="bindPendingCompose" data-id="${esc(pendingMatch.id)}">${te('Bind to map')}</button><button type="button" class="ghost small" data-act="cancelPendingCompose" data-id="${esc(pendingMatch.id)}">${te('Dismiss')}</button></div></div>` : '';

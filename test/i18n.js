@@ -71,7 +71,7 @@ function collectHtmlKeys(src) {
 }
 // Data labels (TYPES, LINK_LABELS, AI provider text) are translated at render time via tr(variable);
 // their English source literals live in these files, so vi entries matching them are not orphans.
-const DATA_SRC = ['core.js', 'ai.js', 'viewer-canvas.js', 'viewer-sync.js'];
+const DATA_SRC = ['core.js', 'ai.js', 'scan.js', 'viewer-canvas.js', 'viewer-sync.js'];
 function collectLiterals(src) {
   const out = new Set();
   const re = /'((?:[^'\\\n]|\\.)*)'/g;

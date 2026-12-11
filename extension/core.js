@@ -606,9 +606,11 @@
     if (blockers.length) {
       const totalOpen = blockers.reduce((s, b) => s + b.openCount, 0);
       const names = blockers.slice(0, 2).map((b) => normSubject(b.subject)).join(', ') + (blockers.length > 2 ? '…' : '');
-      return { state: 'blocked', prereqCount: prereqKeys.length, blockers, totalOpen, summary: `Blocked by ${totalOpen} open item${totalOpen === 1 ? '' : 's'} in ${names}` };
+      return { state: 'blocked', prereqCount: prereqKeys.length, blockers, totalOpen, summary: `Blocked by ${totalOpen} open item${totalOpen === 1 ? '' : 's'} in ${names}`,
+        summaryKey: totalOpen === 1 ? 'Blocked by {n} open item in {names}' : 'Blocked by {n} open items in {names}', summaryParams: { n: totalOpen, names } };
     }
-    return { state: 'ready', prereqCount: prereqKeys.length, blockers: [], totalOpen: 0, summary: `Ready · ${prereqKeys.length} prerequisite${prereqKeys.length === 1 ? '' : 's'} cleared` };
+    return { state: 'ready', prereqCount: prereqKeys.length, blockers: [], totalOpen: 0, summary: `Ready · ${prereqKeys.length} prerequisite${prereqKeys.length === 1 ? '' : 's'} cleared`,
+      summaryKey: prereqKeys.length === 1 ? 'Ready · {n} prerequisite cleared' : 'Ready · {n} prerequisites cleared', summaryParams: { n: prereqKeys.length } };
   }
 
   /** Return prerequisite readiness for an open item based on its evidence thread in its map. */
