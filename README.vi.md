@@ -11,6 +11,24 @@ Phiên bản v0.27.0. Phát hành theo [Giấy phép MIT](LICENSE).
 - **AI là tùy chọn và tắt sẵn.** Dùng Gemini Nano chạy trên máy, hoặc khóa API Gemini, Vertex AI hay Claude của chính bạn. Nhà cung cấp AI chỉ được gọi khi bạn bấm nút **Nhờ AI / Hỏi AI**.
 - **Giao diện tiếng Anh và tiếng Việt.** Chuyển bằng nút **EN / VI** trong khung bên hoặc bản đồ đầy đủ.
 
+![Khung bên MailMap cạnh một luồng Gmail, hiển thị bản đồ, vai trò và ô tìm email liên quan](docs/images/gmail-sidepanel.vi.png)
+
+## Ảnh chụp màn hình
+
+Tất cả ảnh dùng dự án mẫu giả lập trong [`examples/demo-order`](examples/demo-order/README.md), với giao diện tiếng Việt.
+
+**Tóm tắt:** dự án đang ở đâu theo từng giai đoạn, kèm *Đến lượt bạn*, *Đang chờ người khác*, các điều kiện tiên quyết đang chặn và sổ ghi bằng chứng.
+
+![Chế độ xem Tóm tắt của đơn hàng PO-2026-4108](docs/images/brief.vi.png)
+
+**Dòng thời gian:** mỗi luồng một làn, với quyết định, cam kết, liên kết và cờ hạn chót.
+
+![Chế độ xem Dòng thời gian](docs/images/timeline.vi.png)
+
+**Sơ đồ tư duy:** dự án → vai trò → luồng → quyết định và cam kết.
+
+![Chế độ xem Sơ đồ tư duy](docs/images/mindmap.vi.png)
+
 ## Cài đặt (2 phút)
 
 1. Tải kho mã này về (**Code → Download ZIP**, hoặc tệp mã nguồn trong bản phát hành mới nhất) rồi giải nén.

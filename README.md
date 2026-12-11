@@ -11,6 +11,24 @@ Version v0.27.0. Released under the [MIT License](LICENSE).
 - **AI is optional and off by default.** Use Gemini Nano on your computer, or your own Gemini, Vertex AI or Claude key. A provider is called only when you press an **Ask** button.
 - **English and Vietnamese interface.** Switch with **EN / VI** in the side panel or the full map.
 
+![MailMap side panel next to a Gmail thread, showing the thread's map, role and related-email search](docs/images/gmail-sidepanel.png)
+
+## Screenshots
+
+All screenshots use the synthetic demo project in [`examples/demo-order`](examples/demo-order/README.md).
+
+**Brief:** where the project stands, stage by stage, with *Your move*, *Waiting on others*, blocked prerequisites and the evidence ledger.
+
+![Full map Brief view for order PO-2026-4108](docs/images/brief.png)
+
+**Timeline:** one lane per thread, with decisions, commitments, links and deadline flags.
+
+![Full map Timeline view](docs/images/timeline.png)
+
+**Mind map:** project → roles → threads → decisions and commitments.
+
+![Full map Mind map view](docs/images/mindmap.png)
+
 ## Install (2 minutes)
 
 1. Download this repository (**Code → Download ZIP**, or the source archive from the latest release) and unzip it.
