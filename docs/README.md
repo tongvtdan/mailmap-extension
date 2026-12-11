@@ -1,4 +1,4 @@
-# MailMap user guide (v0.27.0)
+# MailMap user guide (v0.27.1)
 
 **English** · [Tiếng Việt](README.vi.md)
 

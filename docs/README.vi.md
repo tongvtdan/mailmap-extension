@@ -1,4 +1,4 @@
-# Hướng dẫn sử dụng MailMap (v0.27.0)
+# Hướng dẫn sử dụng MailMap (v0.27.1)
 
 [English](README.md) · **Tiếng Việt**
 

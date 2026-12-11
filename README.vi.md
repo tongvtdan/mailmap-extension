@@ -4,7 +4,7 @@
 
 MailMap là tiện ích mở rộng Chrome gom các luồng email Gmail rời rạc thành một bản đồ dự án. Bạn đặt cạnh nhau yêu cầu báo giá (RFQ) của khách, đơn đặt hàng (PO), email mua vật tư, nhà cung cấp phụ và vận chuyển của cùng một đơn hàng, rồi theo dõi các quyết định, cam kết, hạn chót và câu hỏi còn mở trong đó. Mỗi mục đều liên kết về đúng email gốc.
 
-Phiên bản v0.27.0. Phát hành theo [Giấy phép MIT](LICENSE).
+Phiên bản v0.27.1. Phát hành theo [Giấy phép MIT](LICENSE).
 
 - **Dữ liệu ở trên máy bạn.** Bản đồ được lưu trong trình duyệt (`chrome.storage.local`). Không có máy chủ MailMap, không cần cấp quyền Gmail OAuth, không có công cụ thống kê.
 - **Bạn xác nhận mọi thứ.** MailMap chỉ gợi ý liên kết, vai trò, quyết định và hạn chót. Không có gì được lưu cho đến khi bạn bấm.

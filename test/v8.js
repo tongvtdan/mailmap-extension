@@ -25,7 +25,7 @@ const { chromium } = require('playwright'); const path = require('path'); const 
   await p.goto(`chrome-extension://${id}/sidepanel.html`); await p.waitForTimeout(700);
   await p.click('[data-act="newMap"]'); await p.waitForTimeout(600);
   console.log('version', (await sw.evaluate(() => chrome.runtime.getManifest().version)));
-  assert.equal(await sw.evaluate(() => chrome.runtime.getManifest().version), '0.27.0');
+  assert.equal(await sw.evaluate(() => chrome.runtime.getManifest().version), '0.27.1');
   // 1. AI off: Ask button is still visible and leads to the AI tab
   console.log('ask button with AI off:', await p.locator('[data-act="goAI"]').allInnerTexts());
   await p.locator('.card [data-act="goAI"]').first().click(); await p.waitForTimeout(300);

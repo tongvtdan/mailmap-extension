@@ -3,7 +3,7 @@
 (function (g) {
   'use strict';
 
-  const VERSION = '0.27.0';
+  const VERSION = '0.27.1';
   const KEY = 'mailmap_db_v1';
   const THEME_KEY = 'mailmap_theme_v1';
   const COLORS = ['#2563eb', '#4f46e5', '#15803d', '#9333ea', '#dc2626', '#0891b2', '#d97706', '#64748b'];

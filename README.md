@@ -4,7 +4,7 @@
 
 MailMap is a Chrome extension that turns scattered Gmail threads into one project map. Put the customer RFQ, the purchase order, the material purchase, the sub-vendors and the shipping emails for an order side by side, then track the decisions, commitments, deadlines and open questions in them. Every item links back to the email it came from.
 
-Version v0.27.0. Released under the [MIT License](LICENSE).
+Version v0.27.1. Released under the [MIT License](LICENSE).
 
 - **Local-first.** Maps are stored in your browser (`chrome.storage.local`). There is no MailMap server, no Gmail OAuth and no analytics.
 - **You confirm everything.** MailMap suggests links, roles, decisions and deadlines. Nothing is saved until you click.

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "MailMap",
   "short_name": "MailMap",
-  "version": "0.27.0",
+  "version": "0.27.1",
   "description": "Map Gmail threads into projects: timeline, mind map, decisions and tasks with evidence. Local first; optional Claude or Gemini AI.",
   "permissions": [
     "alarms",
